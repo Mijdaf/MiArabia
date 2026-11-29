@@ -1735,61 +1735,6 @@
     });
   }
 
-  // Process circles: click a step's icon circle to open a popup with its content
-  (function(){
-    const circles = Array.from(document.querySelectorAll('[data-process-circle]'));
-    const overlay = document.getElementById('processModalOverlay');
-    if (!circles.length || !overlay) return;
-
-    const iconEl = document.getElementById('processModalIcon');
-    const numEl = document.getElementById('processModalNum');
-    const titleEl = document.getElementById('processModalTitle');
-    const textEl = document.getElementById('processModalText');
-    const closeBtn = overlay.querySelector('.modal-close');
-    let lastFocused = null;
-
-    const isEnglish = () => document.documentElement.getAttribute('lang') === 'en';
-
-    function openProcessModal(circle){
-      lastFocused = document.activeElement;
-
-      const svg = circle.querySelector('.process-circle-ring svg');
-      iconEl.innerHTML = svg ? svg.outerHTML : '';
-      numEl.textContent = circle.getAttribute('data-num') || '';
-
-      const titleAr = circle.getAttribute('data-title-ar') || '';
-      const titleEn = circle.getAttribute('data-title-en') || titleAr;
-      const textAr = circle.getAttribute('data-text-ar') || '';
-      const textEn = circle.getAttribute('data-text-en') || textAr;
-      titleEl.textContent = isEnglish() ? titleEn : titleAr;
-      textEl.textContent = isEnglish() ? textEn : textAr;
-
-      overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => closeBtn && closeBtn.focus(), 250);
-    }
-
-    function closeProcessModal(){
-      overlay.classList.remove('open');
-      document.body.style.overflow = '';
-      if (lastFocused) lastFocused.focus();
-    }
-
-    circles.forEach(circle => {
-      circle.addEventListener('click', () => openProcessModal(circle));
-    });
-
-    overlay.querySelectorAll('[data-close-modal]').forEach(btn => {
-      btn.addEventListener('click', closeProcessModal);
-    });
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) closeProcessModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && overlay.classList.contains('open')) closeProcessModal();
-    });
-  })();
-
 // ---------- easter egg: click the logo 2x fast ----------
 (function(){
   const logo = document.querySelector('header .logo');
@@ -2636,4 +2581,175 @@
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(build).catch(() => {}); }
   // text width changes when switching Arabic <-> English
   new MutationObserver(schedule).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+})();
+
+
+// ---------- Arabic kashida (tatweel) justification — "من نحن؟" paragraphs ----------
+// Browsers only justify Arabic by widening the spaces, which leaves uneven gaps.
+// Here every line is measured, then stretched to the same length by inserting
+// tatweel (ـ) inside words — the way Arabic typography justifies. The clean text
+// always stays in data-ar, so switching language / resizing just re-renders it.
+(function(){
+  const paras = Array.from(document.querySelectorAll('#why .section-head p'));
+  if(!paras.length) return;
+
+  const TAT = 'ـ';
+  const NO_JOIN = new Set('ادذرزوؤأإآءةى'.split(''));   // letters that never connect to the next one
+  const isAr = ch => /[ء-ي]/.test(ch);
+  const MIN_LAST = 0.78;      // a last line shorter than this share of the width is left natural
+
+  function makeMeasurer(p){
+    const cs = getComputedStyle(p);
+    const mk = () => {
+      const d = document.createElement('div');
+      d.dir = 'rtl'; d.lang = 'ar'; d.setAttribute('aria-hidden', 'true');
+      Object.assign(d.style, {
+        position:'absolute', visibility:'hidden', pointerEvents:'none', left:'-99999px', top:'0',
+        margin:'0', padding:'0', border:'0', fontFamily:cs.fontFamily, fontSize:cs.fontSize,
+        fontWeight:cs.fontWeight, fontStyle:cs.fontStyle, lineHeight:cs.lineHeight,
+        letterSpacing:'normal', wordSpacing:'normal', textAlign:'start'
+      });
+      document.body.appendChild(d);
+      return d;
+    };
+    const box = mk();
+    const line = mk(); line.style.whiteSpace = 'nowrap'; line.style.display = 'inline-block';
+    return { box, line, done(){ box.remove(); line.remove(); } };
+  }
+
+  const widthOf = (m, t) => { m.line.textContent = t; return m.line.getBoundingClientRect().width; };
+
+  // Greedy line breaking at width W (measured on an off-screen copy, so scroll
+  // reveal transforms can't skew the numbers).
+  function breakLines(m, text, W){
+    m.box.style.width = W + 'px';
+    m.box.textContent = text;
+    const node = m.box.firstChild, re = /\S+/g, range = document.createRange();
+    const lines = []; let cur = [], top = null, mt;
+    while((mt = re.exec(text))){
+      range.setStart(node, mt.index); range.setEnd(node, mt.index + mt[0].length);
+      const rects = range.getClientRects();
+      const t = rects.length ? Math.round(rects[0].top) : top;
+      if(top !== null && Math.abs(t - top) > 2){ lines.push(cur); cur = []; }
+      cur.push(mt[0]); top = t;
+    }
+    if(cur.length) lines.push(cur);
+    return lines;
+  }
+
+  // Places inside a word where a tatweel can sit: after a letter that connects
+  // forward, before another Arabic letter (never inside the لا ligature).
+  function slots(w){
+    const out = [];
+    for(let i = 0; i < w.length - 1; i++){
+      const a = w[i], b = w[i + 1];
+      if(!isAr(a) || !isAr(b) || NO_JOIN.has(a)) continue;
+      if(a === 'ل' && 'اأإآ'.includes(b)) continue;
+      out.push(i + 1);
+    }
+    return out;
+  }
+
+  function withTatweel(o){
+    const mid = o.w.length / 2;
+    const at = o.pos.reduce((a, b) => Math.abs(b - mid) < Math.abs(a - mid) ? b : a);
+    return o.w.slice(0, at) + TAT.repeat(o.k) + o.w.slice(at);
+  }
+
+  function stretchLine(m, words, W, tw){
+    const plain = words.join(' ');
+    let n = Math.floor((W - widthOf(m, plain)) / tw);
+    if(n <= 0) return plain;
+    const all = words.map(w => ({ w, pos: slots(w), k: 0 }));
+    const elig = all.filter(o => o.pos.length && o.w.length >= 3);
+    if(!elig.length) return plain;
+    for(; n > 0; n--){
+      all.forEach(o => o.k = 0);
+      const E = elig.length;
+      if(n <= E){
+        for(let j = 0; j < n; j++) elig[Math.floor((j + 0.5) * E / n)].k = 1;
+      } else {
+        let t = 0;
+        while(t < n){
+          let placed = false;
+          for(const o of elig){ if(t >= n) break; if(o.k < 6){ o.k++; t++; placed = true; } }
+          if(!placed) break;
+        }
+      }
+      const txt = all.map(o => o.k ? withTatweel(o) : o.w).join(' ');
+      if(widthOf(m, txt) <= W + 0.1) return txt;
+    }
+    return plain;
+  }
+
+  // One common block width for all paragraphs (so both edges line up down the
+  // page): the full width, or up to 14% narrower when that lets more last lines
+  // come out nearly as long as the rest instead of a short stub.
+  function chooseWidth(m, texts, Wc){
+    let best = Wc, bestScore = -1;
+    for(let f = 1; f >= 0.86; f -= 0.01){
+      const W = Wc * f;
+      let score = 0;
+      texts.forEach(t => {
+        const ls = breakLines(m, t, W);
+        if(ls.length < 2 || widthOf(m, ls[ls.length - 1].join(' ')) / W >= MIN_LAST) score++;
+      });
+      if(score > bestScore){ bestScore = score; best = W; }
+    }
+    return best;
+  }
+
+  function fill(p, m, text, W, tw){
+    const lines = breakLines(m, text, W);
+    p.textContent = '';
+    lines.forEach((ln, i) => {
+      const s = document.createElement('span');
+      s.className = 'kj-line';
+      if(i === lines.length - 1 && widthOf(m, ln.join(' ')) < W * MIN_LAST){
+        s.classList.add('kj-last'); s.textContent = ln.join(' ');
+      } else {
+        s.textContent = stretchLine(m, ln, W, tw);
+      }
+      p.appendChild(s);
+    });
+    p.style.maxWidth = Math.floor(W) + 'px';
+  }
+
+  function renderAll(){
+    const ar = document.documentElement.getAttribute('lang') !== 'en';
+    if(!ar){
+      paras.forEach(p => {
+        if(p.querySelector('.kj-line')) p.textContent = p.getAttribute('data-en') || p.textContent;
+        p.style.maxWidth = '';
+      });
+      return;
+    }
+    paras.forEach(p => { p.style.maxWidth = ''; });
+    const Wc = paras[0].offsetWidth;
+    if(!Wc) return;
+    const m = makeMeasurer(paras[0]);
+    try {
+      const tw = widthOf(m, TAT.repeat(40)) / 40 || 4;
+      const texts = paras.map(p => (p.getAttribute('data-ar') || p.textContent).replace(/ـ/g, '').trim());
+      // one common width for every paragraph, so both edges line up down the page
+      const W = chooseWidth(m, texts, Wc);
+      paras.forEach((p, i) => fill(p, m, texts[i], W, tw));
+    } finally { m.done(); }
+  }
+
+  let timer;
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(renderAll, 120); };
+  const kick = () => requestAnimationFrame(renderAll);
+
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(kick).catch(() => {});
+  window.addEventListener('load', kick);
+  window.addEventListener('resize', () => {
+    // ignore the tiny height-only resizes mobile browsers fire while scrolling
+    if(Math.abs(window.innerWidth - (schedule._w || 0)) < 1) return;
+    schedule._w = window.innerWidth; schedule();
+  });
+  schedule._w = window.innerWidth;
+  // language switch: script.js has just reset the text — wait a frame, then redo
+  new MutationObserver(kick).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+  kick();
 })();

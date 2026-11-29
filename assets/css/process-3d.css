@@ -1,4 +1,4 @@
-/* ===== "كيف نعمل؟" — 3D coins, flow wave, depth headings ===== */
+/* ===== "كيف نعمل؟" — 3D coins, progress rail, inline step detail ===== */
 #process .wrap{perspective:1300px;}
 
 /* ---------- headings: pointer-driven depth ---------- */
@@ -20,6 +20,7 @@ html[lang="en"] #process .section-head > *{transform-origin:0% 50%;}
 }
 
 /* ---------- coins ---------- */
+.process-stage{position:relative;}
 #process .process-circles{position:relative;}
 #process .process-circle{
   --r:88px; position:relative; z-index:1;
@@ -38,55 +39,46 @@ html[lang="en"] #process .section-head > *{transform-origin:0% 50%;}
 .p3d-float{
   position:relative; width:100%; height:100%; transform-style:preserve-3d;
   transform-origin:50% 50% -8px;
-  animation:p3dFloat 6.4s ease-in-out infinite, p3dFlip 8s linear infinite;
-  animation-delay:calc(var(--i) * -1.3s), calc(var(--i) * .6s);
+  animation:p3dFloat 6.4s ease-in-out infinite;
+  animation-delay:calc(var(--i) * -1.3s);
 }
 @keyframes p3dFloat{
   0%,100%{transform:translateY(0) rotateY(-16deg) rotateX(5deg);}
   50%{transform:translateY(-9px) rotateY(16deg) rotateX(-4deg);}
 }
-/* the wave: each coin lifts toward the viewer and spins once as the pulse passes */
-@keyframes p3dFlip{
+/* the coin that becomes active lifts toward the viewer and spins once */
+@keyframes p3dFlipOnce{
   0%{translate:0 0 0; rotate:0 1 0 0deg;}
-  5%{translate:0 -10px 46px;}
-  14%{translate:0 -6px 30px; rotate:0 1 0 360deg;}
-  20%,100%{translate:0 0 0; rotate:0 1 0 360deg;}
+  35%{translate:0 -8px 44px;}
+  100%{translate:0 0 0; rotate:0 1 0 360deg;}
+}
+#process .process-circle.is-active .p3d-float{
+  animation:p3dFloat 6.4s ease-in-out infinite, p3dFlipOnce .95s cubic-bezier(.3,.7,.2,1) both;
+  animation-delay:calc(var(--i) * -1.3s), 0s;
 }
 
-/* coin thickness */
-.p3d-layer{
-  position:absolute; inset:0; border-radius:50%; pointer-events:none;
-  transform:translateZ(calc(var(--n) * -2px));
-  background:hsl(var(--accent-hue) var(--accent-sat-b) calc(47% - var(--n) * 3.2%));
-}
-.p3d-glow{
-  position:absolute; inset:-26px; border-radius:50%; pointer-events:none;
-  background:radial-gradient(circle, rgba(var(--orange-rgb),.55), transparent 66%);
-  transform:translateZ(-22px); opacity:0;
-  animation:p3dGlow 8s ease-in-out infinite; animation-delay:calc(var(--i) * .6s);
-}
-@keyframes p3dGlow{0%{opacity:0;} 6%{opacity:1;} 22%,100%{opacity:0;}}
-
-/* front face + lifted icon */
-#process .process-circle-ring{transform-style:preserve-3d;}
+/* coin face + lifted icon */
+#process .process-circle-ring{transform-style:preserve-3d; transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease, background .4s ease, color .4s ease, border-color .4s ease;}
 #process .process-circle-ring svg{
   translate:0 0 26px; filter:drop-shadow(0 7px 4px rgba(0,0,0,.45));
   transition:translate .4s cubic-bezier(.34,1.56,.64,1);
 }
 #process .process-circle-ring::after{
-  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; opacity:0;
   background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.5) 48%, transparent 64%);
   background-size:260% 100%; background-position:160% 0;
-  animation:p3dSheen 8s ease-in-out infinite; animation-delay:calc(var(--i) * .6s);
 }
-@keyframes p3dSheen{0%{background-position:160% 0;} 16%,100%{background-position:-60% 0;}}
+#process .process-circle.is-active .process-circle-ring::after{opacity:1; animation:p3dSheen 3.6s ease-in-out infinite;}
+@keyframes p3dSheen{0%{background-position:160% 0;} 40%,100%{background-position:-60% 0;}}
 
-/* orbiting satellite on a tilted plane */
+/* orbiting satellite — only around the active coin */
 .p3d-orbit{
   position:absolute; inset:-14px; border-radius:50%; pointer-events:none;
   border:1px dashed rgba(var(--orange-rgb),.38);
   transform:rotateX(74deg) rotateY(-14deg); transform-style:preserve-3d;
+  opacity:0; transition:opacity .45s ease;
 }
+#process .process-circle.is-active .p3d-orbit{opacity:1;}
 .p3d-orbit b{position:absolute; inset:0; animation:p3dSpin 4.6s linear infinite; animation-delay:calc(var(--i) * -.9s);}
 .p3d-orbit b::after{
   content:""; position:absolute; left:50%; top:-3.5px; width:7px; height:7px; margin-left:-3.5px; border-radius:50%;
@@ -94,9 +86,10 @@ html[lang="en"] #process .section-head > *{transform-origin:0% 50%;}
 }
 @keyframes p3dSpin{to{transform:rotate(360deg);}}
 
-/* badge floats in front of the coin */
+/* number badge floats in front of the coin */
 #process .p3d-float .process-circle-num{
   top:-4px; inset-inline-end:-26px; z-index:2; translate:0 0 40px;
+  transition:background .4s ease, color .4s ease, border-color .4s ease;
 }
 
 /* floor shadow reacts to the float */
@@ -108,7 +101,44 @@ html[lang="en"] #process .section-head > *{transform-origin:0% 50%;}
 }
 @keyframes p3dShadow{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(.72); opacity:.5;}}
 
-/* hover / focus: coin comes forward */
+/* ---------- step states (set by process-3d.js) ---------- */
+#process.p3d-ready .process-circle-label{
+  color:var(--text-soft); transition:color .35s ease; font-weight:500;
+}
+#process.p3d-ready .process-circle.is-done .process-circle-label{color:var(--heading);}
+#process.p3d-ready .process-circle.is-active .process-circle-label{color:var(--orange); font-weight:700;}
+
+/* upcoming */
+#process.p3d-ready .process-circle:not(.is-active):not(.is-done) .process-circle-ring{
+  border-color:color-mix(in srgb, var(--orange) 42%, transparent);
+  color:color-mix(in srgb, var(--orange) 62%, var(--text-soft));
+  box-shadow:none;
+}
+#process.p3d-ready .process-circle:not(.is-active):not(.is-done) .process-circle-num{
+  background:color-mix(in srgb, var(--accent-pop, var(--orange)) 55%, var(--surface-2));
+}
+/* completed */
+#process.p3d-ready .process-circle.is-done .process-circle-ring{
+  background:color-mix(in srgb, var(--orange) 18%, var(--surface-2));
+  border-color:var(--orange); color:var(--orange);
+  box-shadow:0 0 0 5px color-mix(in srgb, var(--orange) 8%, transparent);
+}
+/* active */
+#process.p3d-ready .process-circle.is-active .process-circle-ring{
+  background:var(--orange); border-color:var(--orange); color:var(--white, #fff);
+  box-shadow:0 14px 30px -10px color-mix(in srgb, var(--orange) 70%, transparent), 0 0 0 9px color-mix(in srgb, var(--orange) 16%, transparent);
+}
+/* pulse ring only on the active coin */
+#process.p3d-ready .process-circle:not(.is-active) .process-circle-ring::before{display:none;}
+/* hover preview on a not-yet-active coin */
+#process.p3d-ready .process-circle:not(.is-active):hover .process-circle-ring,
+#process.p3d-ready .process-circle:not(.is-active):focus-visible .process-circle-ring{
+  transform:none;
+  background:color-mix(in srgb, var(--orange) 14%, var(--surface-2));
+  border-color:var(--orange); color:var(--orange);
+  box-shadow:0 0 0 7px color-mix(in srgb, var(--orange) 10%, transparent);
+}
+#process .process-circle.is-active .p3d-scene{translate:0 0 18px;}
 #process .process-circle:hover .p3d-scene,
 #process .process-circle:focus-visible .p3d-scene{translate:0 0 40px;}
 #process .process-circle:hover .process-circle-ring,
@@ -116,55 +146,142 @@ html[lang="en"] #process .section-head > *{transform-origin:0% 50%;}
 #process .process-circle:hover .process-circle-ring svg{translate:0 0 38px;}
 #process .process-circle:active .p3d-scene{translate:0 0 8px;}
 
-/* flow rail behind the coins (wide screens only) */
+/* ---------- progress rail behind the coins ---------- */
 .p3d-rail{
-  position:absolute; height:2px; z-index:0; pointer-events:none; display:none;
-  background:linear-gradient(90deg, transparent, rgba(var(--orange-rgb),.35) 8%, rgba(var(--orange-rgb),.35) 92%, transparent);
-  transform:translateZ(-40px);
+  position:absolute; height:3px; z-index:0; pointer-events:none; border-radius:3px;
+  background:rgba(var(--orange-rgb),.22);
+  transform:translateZ(-40px); margin-top:-1.5px;
 }
-.p3d-rail i{
-  position:absolute; top:-3px; width:8px; height:8px; margin-inline-start:-4px; border-radius:50%;
-  background:var(--accent-tint-2); box-shadow:0 0 12px 4px var(--orange); inset-inline-start:0; opacity:0;
-  animation:p3dRail 8s linear infinite;
+.p3d-rail u{
+  position:absolute; top:0; bottom:0; inset-inline-start:0; width:0; text-decoration:none; border-radius:3px;
+  background:linear-gradient(90deg, rgba(var(--orange-rgb),.55), var(--orange));
+  box-shadow:0 0 12px rgba(var(--orange-rgb),.6);
+  transition:width .75s cubic-bezier(.3,.8,.25,1);
 }
-@keyframes p3dRail{
-  0%{inset-inline-start:0; opacity:0;}
-  2%{opacity:1;}
-  30%{inset-inline-start:100%; opacity:1;}
-  33%,100%{inset-inline-start:100%; opacity:0;}
+html[dir="rtl"] .p3d-rail u{background:linear-gradient(270deg, rgba(var(--orange-rgb),.55), var(--orange));}
+.p3d-rail u::after{
+  content:""; position:absolute; top:50%; inset-inline-end:-5px; width:10px; height:10px; margin-top:-5px; border-radius:50%;
+  background:var(--accent-tint-2); box-shadow:0 0 14px 5px var(--orange);
 }
-@media (min-width:1000px){ .p3d-rail{display:block;} }
 
-/* closing sentence + popup icon */
+/* ---------- inline detail card ---------- */
+.process-detail{
+  --notch-edge:rgba(var(--orange-rgb),.34);
+  position:relative; max-width:720px; margin:34px auto 0; padding:26px 32px;
+  display:flex; align-items:center; gap:28px;
+  background:color-mix(in srgb, var(--orange) 9%, var(--surface-2));
+  border:1px solid var(--notch-edge); border-radius:18px;
+  box-shadow:0 26px 50px -30px rgba(var(--orange-rgb),.6);
+}
+.process-detail-notch{
+  position:absolute; top:-9px; left:var(--notch,50%); width:16px; height:16px; margin-left:-8px;
+  background:inherit; border-top:1px solid var(--notch-edge); border-left:1px solid var(--notch-edge);
+  border-top-left-radius:4px; transform:rotate(45deg);
+  transition:left .6s cubic-bezier(.3,.9,.3,1.1);
+}
+.process-detail-num{
+  flex:none; display:flex; align-items:baseline; gap:4px; direction:ltr;
+  padding-inline-end:28px; border-inline-end:1px solid rgba(var(--orange-rgb),.28);
+  font-family:var(--font-display); color:var(--orange);
+}
+.process-detail-num b{font-size:clamp(40px,6vw,58px); font-weight:400; line-height:1;}
+.process-detail-num small{font-size:14px; opacity:.6;}
+.process-detail-body{min-width:0;}
+.process-detail-body h3{font-size:clamp(20.5px,2.4vw,26px); line-height:1.3; color:var(--heading); margin:0 0 8px;}
+.process-detail-body p{font-size:16.17px; line-height:1.8; color:var(--text-soft); margin:0;}
+.process-detail.is-swap .process-detail-num b,
+.process-detail.is-swap .process-detail-body{animation:pdSwap .55s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes pdSwap{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+/* auto-advance timer */
+.process-detail-bar{
+  position:absolute; left:0; right:0; bottom:0; height:3px; display:block; overflow:hidden;
+  border-radius:0 0 18px 18px; background:rgba(var(--orange-rgb),.12);
+}
+.process-detail-bar i{display:block; height:100%; width:0; background:var(--orange);}
+.process-detail-bar i.run{animation:pdBar var(--step-ms,6500ms) linear forwards;}
+@keyframes pdBar{to{width:100%;}}
+.p3d-paused .process-detail-bar i{animation-play-state:paused;}
+@media (hover:hover){ .process-stage:hover .process-detail-bar i{animation-play-state:paused;} }
+.process-stage:has(:focus-visible) .process-detail-bar i{animation-play-state:paused;}
+
+/* ---------- closing sentence ---------- */
 #process .process-closing{
   rotate:1 0 0 calc(var(--my,0) * -4deg); transition:opacity .95s var(--ease), transform .95s var(--ease), rotate .35s ease;
   text-shadow:0 1px 0 rgba(var(--orange-rgb),.35), 0 2px 0 rgba(var(--orange-rgb),.2), 0 12px 22px rgba(0,0,0,.35);
 }
 #process .process-closing::before{animation:p3dBar 3.6s ease-in-out infinite; transform-origin:50% 50%;}
 @keyframes p3dBar{0%,100%{width:64px; box-shadow:0 0 0 rgba(var(--orange-rgb),0);} 50%{width:112px; box-shadow:0 0 16px rgba(var(--orange-rgb),.7);}}
-.process-modal-icon{animation:p3dModalIcon .8s cubic-bezier(.2,.9,.3,1.2) both;}
-@keyframes p3dModalIcon{from{transform:perspective(500px) rotateY(-200deg) scale(.4); opacity:0;} to{transform:perspective(500px) rotateY(0) scale(1); opacity:1;}}
 
-/* small screens */
-@media (max-width:520px){
+/* ---------- responsive ---------- */
+@media (max-width:760px){
   #process .process-circle{--r:72px;}
-  #process .process-circle-ring{animation:none !important;}
-  #process .process-circle:hover .process-circle-ring{transform:none;}
+  .process-detail{padding:22px 22px; gap:20px; margin-top:30px;}
+  .process-detail-num{padding-inline-end:20px;}
+  #process .p3d-float .process-circle-num{inset-inline-end:-10px; top:-6px; width:22px; height:22px; font-size:10.5px;}
 }
-.p3d-paused .p3d-float, .p3d-paused .p3d-glow, .p3d-paused .p3d-orbit b, .p3d-paused .p3d-shadow,
-.p3d-paused .process-circle-ring::after, .p3d-paused .p3d-rail i{animation-play-state:paused;}
+@media (max-width:520px){
+  /* phones: more space BETWEEN the five coins (coins kept compact, row uses the side margins) */
+  #process .process-circles{margin-inline:-2px; gap:0 10px; padding:14px 0 16px;}
+  #process .process-circle{--r:clamp(48px,14vw,54px); gap:16px;}
+  #process .process-circle-ring svg{width:24px; height:24px;}
+  #process .process-circle-label{font-size:14px;}
+  #process .p3d-orbit{inset:-9px;}
+  .process-detail{padding:18px 16px 20px; gap:14px; border-radius:16px;}
+  .process-detail-bar{border-radius:0 0 16px 16px;}
+  .process-detail-num{padding-inline-end:14px;}
+  .process-detail-num small{display:none;}
+  .process-detail-body p{font-size:15px; line-height:1.75;}
+}
+
+.p3d-paused .p3d-float, .p3d-paused .p3d-orbit b, .p3d-paused .p3d-shadow,
+.p3d-paused .process-circle-ring::after{animation-play-state:paused;}
 
 @media (prefers-reduced-motion: reduce){
-  .p3d-float, .p3d-glow, .p3d-orbit b, .p3d-shadow, .p3d-rail i, #process .process-circle-ring::after,
-  #process .process-closing::before, .process-modal-icon{animation:none !important;}
+  .p3d-float, #process .process-circle.is-active .p3d-float, .p3d-orbit b, .p3d-shadow, #process .process-circle-ring::after,
+  #process .process-closing::before, .process-detail-body, .process-detail-num b{animation:none !important;}
   .p3d-float{transform:rotateY(-10deg) rotateX(3deg);}
+  .process-detail-bar{display:none;}
+  .p3d-rail u, .process-detail-notch{transition:none;}
   #process .process-circle, #process .process-circle.in{transition:opacity .4s ease;}
   #process .section-head > *{transform:none !important;}
 }
 
-
 /* remove the solid orange coin-thickness layers behind the rings */
 .p3d-layer{display:none !important;}
-
 /* remove the faint orange halo behind the rings */
 .p3d-glow{display:none !important;}
+
+/* ===== swipeable steps row =====
+   5 steps fit as before; add more and the row scrolls sideways (swipe / drag / arrows).
+   Kept at the END of the file so it overrides the earlier rules of the same specificity. */
+#process .process-circles{
+  overflow-x:auto; overflow-y:hidden;
+  justify-content:safe center;                 /* centred when it fits, starts at the edge when it overflows */
+  padding:36px 14px 22px; margin:-28px -14px -10px;   /* room for the 3D lift/glow; margins cancel it so the layout stays put */
+  scroll-snap-type:x proximity;
+  overscroll-behavior-x:contain;               /* don't trigger the browser's back-swipe at the row's ends */
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 var(--fade-l,0px), #000 calc(100% - var(--fade-r,0px)), transparent 100%);
+          mask-image:linear-gradient(to right, transparent 0, #000 var(--fade-l,0px), #000 calc(100% - var(--fade-r,0px)), transparent 100%);
+}
+#process .process-circles::-webkit-scrollbar{display:none;}
+#process .process-circles.fade-l{--fade-l:30px;}
+#process .process-circles.fade-r{--fade-r:30px;}
+
+#process .process-circle{
+  flex:1 0 auto;            /* grow to share free space, but never shrink below content */
+  min-width:calc(var(--r) + 6px);   /* never narrower than the coin itself */
+  scroll-snap-align:center;
+  -webkit-tap-highlight-color:transparent;
+}
+#process .process-circles.is-dragging{cursor:grabbing; scroll-snap-type:none; user-select:none;}
+#process .process-circles.is-dragging .process-circle{cursor:grabbing;}
+
+/* the notch under the card follows the coin while the row is moving */
+.process-detail.is-scrolling .process-detail-notch{transition:none;}
+
+@media (max-width:520px){
+  #process .process-circles{padding:30px 10px 20px; margin:-22px -12px -8px;}
+}

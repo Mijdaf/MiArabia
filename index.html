@@ -25,9 +25,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=96">
+<link rel="stylesheet" href="assets/css/style.css?v=100">
 <link rel="stylesheet" href="assets/css/kicker-3d.css?v=20">
-<link rel="stylesheet" href="assets/css/process-3d.css?v=6">
+<link rel="stylesheet" href="assets/css/process-3d.css?v=10">
+<link rel="stylesheet" href="assets/css/piping-banner.css?v=11">
+<link rel="stylesheet" href="assets/css/ocv-anim.css?v=1">
+<link rel="stylesheet" href="assets/css/about-story.css?v=12">
+<link rel="stylesheet" href="assets/css/commitment.css?v=4">
 </head>
 <body>
 <!-- colour filter: re-tints the (orange) cursor mark to #164dcc in the light theme -->
@@ -290,6 +294,33 @@
     </div>
   </section>
 
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-bg" aria-hidden="true"><img src="assets/about-bg.jpg" srcset="assets/about-bg-900.jpg 900w, assets/about-bg.jpg 1672w" sizes="(max-width:900px) 100vw, 1300px" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
+        <div class="section-head about-head reveal">
+          <div class="eyebrow" data-en="Who Are We?">من نحن؟</div>
+          <h2 data-en-html="<span class=&quot;about-brand&quot;>Mi Arabia</span> is the brand of Mijdaf Al-Arabia for General Contracting."><span class="about-brand">Mi Arabia</span> هي العلامة التجارية لمجداف العربية للمقاولات العامة.</h2>
+        </div>
+        <ol class="about-steps reveal">
+          <li class="about-step" style="--i:0">
+            <span class="about-num" aria-hidden="true">01</span>
+            <div class="about-card" style="--i:0"><p data-en="It is a Saudi establishment focused on piping, metal fabrication, and welding, alongside construction and maintenance work in line with project scope and requirements.">وهي منشأة سعودية تركز على أعمال الأنابيب والتصنيع المعدني واللحام، إلى جانب أعمال الإنشاءات والصيانة وفق طبيعة المشاريع ومتطلباتها.</p></div>
+          </li>
+          <li class="about-step" style="--i:1">
+            <span class="about-num" aria-hidden="true">02</span>
+            <div class="about-card" style="--i:1"><p data-en="Mi Arabia was founded with the ambition to build a business on clear principles and create meaningful value for its clients. We believe successful professional relationships are built through credibility, responsibility, and the fulfillment of commitments.">تأسست مجداف العربية انطلاقاً من طموح بناء أعمال تقوم على مبادئ واضحة وتقدم قيمة حقيقية لعملائها. ونؤمن بأن نجاح العلاقات المهنية يقوم على المصداقية في التعامل، وتحمل المسؤولية، والوفاء بالالتزامات.</p></div>
+          </li>
+          <li class="about-step" style="--i:2">
+            <span class="about-num" aria-hidden="true">03</span>
+            <div class="about-card" style="--i:2"><p data-en="We seek to develop our capabilities, strengthen our presence in the contracting sector, and broaden our business horizons through measured growth while remaining true to our founding principles.">ونسعى إلى تطوير قدراتنا، وتعزيز حضورنا في قطاع المقاولات، وتوسيع آفاق أعمالنا بخطى مدروسة، مع المحافظة على المبادئ التي تأسست عليها المؤسسة.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- IDENTITY: About / Vision / Mission as three animated 3D icons (content opens on tap) -->
   <section class="identity dot-field" id="identity">
     <div class="wrap">
@@ -311,8 +342,8 @@
           </span>
           <span class="id-label" data-en="About Us">من نحن</span>
           <span class="id-hint" data-en="Tap to open">اضغط للتفاصيل</span>
-          <template data-lang="ar" data-title="من نحن"><h3>نؤمن أن الأعمال الكبيرة لا يصنعها جهدٌ فردي، بل فريقٌ يعمل بروحٍ واحدة، تجمعه الثقة وتقوده الأمانة. ومن هذا الإيمان استمددنا اسمنا «مجداف العربية»؛ ففي «المجداف» رمزٌ للعمل الجماعي المتناسق، وفي «العربية» هويةٌ نعتز بها وقيمٌ لا نساوم عليها.</h3><p>وعلى هذا الأساس، نتعامل مع كل مشروع بإتقانٍ ومسؤولية، ونلتزم بما نتعهد به. ولهذا وُجدت «مجداف العربية»: عهدٌ نحمله، وأمانةٌ نؤديها.</p></template>
-          <template data-lang="en" data-title="About Us"><h3>We believe that great achievements are not the product of individual effort, but of a team working in unison—united by trust and guided by integrity. It is from this belief that we derived our name, “Mijdaf Al-Arabia”: the “oar” (mijdaf) symbolizes harmonious teamwork, while “Al-Arabia” represents an identity we cherish and values we never compromise.</h3><p>Guided by these principles, we approach every project with precision and a sense of responsibility, remaining steadfast in our commitments. This is the very essence of “Mijdaf Al-Arabia”: a pledge we uphold and a trust we honor.</p></template>
+          <template data-lang="ar" data-title="من نحن"><h3>Mi Arabia هي العلامة التجارية لمجداف العربية للمقاولات العامة، وهي منشأة سعودية تركز على أعمال الأنابيب والتصنيع المعدني واللحام، إلى جانب أعمال الإنشاءات والصيانة وفق طبيعة المشاريع ومتطلباتها.</h3><p>تأسست مجداف العربية انطلاقاً من طموح بناء أعمال تقوم على مبادئ واضحة وتقدم قيمة حقيقية لعملائها. ونؤمن بأن نجاح العلاقات المهنية يقوم على المصداقية في التعامل، وتحمل المسؤولية، والوفاء بالالتزامات.</p><p>ونسعى إلى تطوير قدراتنا، وتعزيز حضورنا في قطاع المقاولات، وتوسيع آفاق أعمالنا بخطى مدروسة، مع المحافظة على المبادئ التي تأسست عليها المؤسسة.</p></template>
+          <template data-lang="en" data-title="About Us"><h3>Mi Arabia is the brand of Mijdaf Al-Arabia for General Contracting, a Saudi establishment focused on piping, metal fabrication, and welding, alongside construction and maintenance work in line with project scope and requirements.</h3><p>Mi Arabia was founded with the ambition to build a business on clear principles and create meaningful value for its clients. We believe successful professional relationships are built through credibility, responsibility, and the fulfillment of commitments.</p><p>We seek to develop our capabilities, strengthen our presence in the contracting sector, and broaden our business horizons through measured growth while remaining true to our founding principles.</p></template>
         </button>
         <button type="button" class="id-item reveal" style="--i:1" data-id-open="vision" aria-haspopup="dialog">
           <span class="id-scene" aria-hidden="true">
@@ -327,8 +358,8 @@
           </span>
           <span class="id-label" data-en="Our Vision">رؤيتنا</span>
           <span class="id-hint" data-en="Tap to open">اضغط للتفاصيل</span>
-          <template data-lang="ar" data-title="رؤيتنا"><h3>أن يكبر الاسم بقدر ما تكبر القدرة.</h3><p>أن تكون MI Arabia اسماً موثوقاً في أعمال الأنابيب واللحام والتلفيق، وأن تنمو قدراتنا بخطى ثابتة تُمكّننا من تقديم أعمال أكثر تخصصاً وتعقيداً مع مرور الوقت.</p><p class="id-note">ونطمح أن يكون لنا إسهامٌ حقيقي في مسيرة التنمية الصناعية التي تشهدها المملكة ضمن رؤية 2030، وأن يمتد أثرنا مستقبلاً إلى قطاعات صناعية أكثر تخصصاً، كلما نمت خبراتنا وقدراتنا.</p></template>
-          <template data-lang="en" data-title="Our Vision"><h3>To see our reputation grow in tandem with our capabilities.</h3><p>To establish MI Arabia as a trusted name in piping, welding, and fabrication, while steadily expanding our capabilities to undertake increasingly specialized and complex projects over time.</p><p class="id-note">We aspire to make a genuine contribution to the Kingdom’s industrial development under Vision 2030, and to extend our impact into more specialized industrial sectors as our expertise and capabilities grow.</p></template>
+          <template data-lang="ar" data-title="رؤيتنا"><h3>بناء كيان سعودي موثوق تتطور قدراته وتتسع آفاق أعماله ويواصل نموه دون أن يتخلى عن المبادئ التي تأسس عليها.</h3></template>
+          <template data-lang="en" data-title="Our Vision"><h3>To build a trusted Saudi organization that develops its capabilities, broadens its business horizons, and continues to grow without compromising its founding principles.</h3></template>
         </button>
         <button type="button" class="id-item reveal" style="--i:2" data-id-open="mission" aria-haspopup="dialog">
           <span class="id-scene" aria-hidden="true">
@@ -343,8 +374,8 @@
           </span>
           <span class="id-label" data-en="Our Mission">رسالتنا</span>
           <span class="id-hint" data-en="Tap to open">اضغط للتفاصيل</span>
-          <template data-lang="ar" data-title="رسالتنا"><h3>التزامنا في كل مشروع.</h3><p>تلتزم MI Arabia بتنفيذ أعمال الأنابيب واللحام والتلفيق بجودةٍ عالية، مع وضع السلامة في مقدمة أولوياتنا، والنزاهة في كل ما نقول ونفعل، والعمل بروح الفريق مع عملائنا وشركائنا — من التخطيط وحتى التسليم.</p></template>
-          <template data-lang="en" data-title="Our Mission"><h3>Our commitment in every project.</h3><p>MI Arabia is committed to executing high-quality piping, welding, and fabrication work, prioritizing safety above all else, upholding integrity in everything we say and do, and fostering a spirit of teamwork with our clients and partners—from planning through to delivery.</p></template>
+          <template data-lang="ar" data-title="رسالتنا"><h3>تقديم خدمات مقاولات تلبي متطلبات المشاريع وتحقق قيمة لعملائنا، من خلال فهم احتياجاتهم، والعمل بمسؤولية وتكامل الجهود، والتطوير المستمر لقدراتنا.</h3></template>
+          <template data-lang="en" data-title="Our Mission"><h3>To provide contracting services that meet project requirements and create value for clients through understanding their needs, responsible execution, collective effort, and continuous capability development.</h3></template>
         </button>
       </div>
     </div>
@@ -362,68 +393,155 @@
     </div>
   </div>
 
-  <!-- WHY US -->
-  <section class="why" id="why">
+
+
+  <!-- OUR CORE VALUES (قيمنا المؤسسية): Safety banner + four value cards -->
+  <section class="ocv" id="institutional-values">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow" data-en="Who Are We?">من نحن؟</div>
-        <h2 data-en="We believe that great achievements are not the product of individual effort, but of a team working in unison—united by trust and guided by integrity.">نؤمن أن الأعمال الكبيرة لا يصنعها جهدٌ فردي، بل فريقٌ يعمل بروحٍ واحدة، تجمعه الثقة وتقوده الأمانة.</h2>
-        <p data-en="It is from this belief that we derived our name, &quot;Mijdaf Al-Arabia&quot;: the &quot;oar&quot; (mijdaf) symbolizes harmonious teamwork, while &quot;Al-Arabia&quot; represents an identity we cherish and values we never compromise.">ومن هذا الإيمان استمددنا اسمنا «مجداف العربية»؛ ففي «المجداف» رمزٌ للعمل الجماعي المتناسق، وفي «العربية» هويةٌ نعتز بها وقيمٌ لا نساوم عليها.</p>
-        <p data-en="Guided by these principles, we approach every project with precision and a sense of responsibility, remaining steadfast in our commitments. This is the very essence of &quot;Mijdaf Al-Arabia&quot;: a pledge we uphold and a trust we honor.">وعلى هذا الأساس، نتعامل مع كل مشروع بإتقانٍ ومسؤولية، ونلتزم بما نتعهد به. ولهذا وُجدت «مجداف العربية»: عهدٌ نحمله، وأمانةٌ نؤديها.</p>
+      <div class="section-head id-head reveal">
+        <div class="eyebrow eyebrow-brand" data-en="MI ARABIA">OUR CORE VALUES</div>
+        <h2 data-en="Our Core Values">قيمنا المؤسسية</h2>
       </div>
-      <div class="why-list">
-        <div class="why-row why-reveal" style="--i:0">
-          <span class="why-index" aria-hidden="true">01</span>
-          <div class="why-row-body">
-            <div class="why-row-head">
-              <h4 data-en="A team we develop.">فريق نطوره.</h4>
-              <button type="button" class="why-icon" aria-expanded="false" aria-controls="why-details-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></button>
-            </div>
-            <div class="why-row-details" id="why-details-0">
-              <p data-en="We invest in training and developing our people at every level.">نستثمر في تدريب وتطوير كوادرنا على كل المستويات.</p>
-            </div>
-          </div>
+
+      <div class="ocv-safety reveal">
+        <div class="ocv-safety-body">
+          <h3 class="ocv-safety-title" data-en="Safety">السلامة</h3>
+          <p class="ocv-safety-text" data-en="We prioritize the safety of people and worksites and seek to promote safe practices in line with project requirements.">نضع سلامة الأفراد ومواقع العمل ضمن أولوياتنا، ونعمل على تعزيز الممارسات الآمنة وفق متطلبات المشاريع.</p>
         </div>
-        <div class="why-row why-reveal" style="--i:1">
-          <span class="why-index" aria-hidden="true">02</span>
-          <div class="why-row-body">
-            <div class="why-row-head">
-              <h4 data-en="Capabilities we build.">قدرات نبنيها.</h4>
-              <button type="button" class="why-icon" aria-expanded="false" aria-controls="why-details-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.5 14.4A5 5 0 0 1 21 19v1"/></svg></button>
-            </div>
-            <div class="why-row-details" id="why-details-1">
-              <p data-en="Building the technical and operational capabilities projects require.">نبني القدرات الفنية والتشغيلية التي تتطلبها المشاريع.</p>
-            </div>
+        <span class="ocv-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+      </div>
+
+      <div class="ocv-grid">
+        <article class="ocv-card reveal" style="--i:0">
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+          <h3 class="ocv-title" data-en="Mutual Trust">الثقة المتبادلة</h3>
+          <p class="ocv-text" data-en="We build relationships through mutual respect, clear communication, and fulfilled commitments.">نبني علاقاتنا على الاحترام المتبادل والتواصل الواضح والوفاء بالالتزامات.</p>
+        </article>
+        <article class="ocv-card reveal" style="--i:1">
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></svg></span>
+          <h3 class="ocv-title" data-en="Integrity">النزاهة</h3>
+          <p class="ocv-text" data-en="We act with honesty and clarity and take responsibility for our commitments.">نلتزم بالصدق والوضوح في تعاملاتنا ونتحمل مسؤولية ما نتعهد به.</p>
+        </article>
+        <article class="ocv-card reveal" style="--i:2">
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <h3 class="ocv-title" data-en="Empowerment">التمكين</h3>
+          <p class="ocv-text" data-en="We encourage initiative and responsibility while seeking to develop people’s capabilities.">نشجع المبادرة وتحمل المسؤولية ونسعى إلى تطوير قدرات الأفراد.</p>
+        </article>
+        <article class="ocv-card reveal" style="--i:3">
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.5 14.4A5 5 0 0 1 21 19v1"/></svg></span>
+          <h3 class="ocv-title" data-en="Teamwork">العمل الجماعي</h3>
+          <p class="ocv-text" data-en="We value combined expertise and united efforts in achieving shared goals.">نؤمن بأن تكامل الخبرات وتوحيد الجهود يدعمان تحقيق الأهداف المشتركة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPING WORKS banner (under قيمنا المؤسسية) -->
+  <section class="pw" id="piping-works">
+    <div class="wrap">
+      <article class="pw-banner reveal">
+        <img class="pw-photo" src="assets/piping-works.jpg" srcset="assets/piping-works-800.jpg 800w, assets/piping-works.jpg 1672w" sizes="(max-width:860px) 92vw, 1240px" alt="Piping works — stainless steel pipe rack with flanged joints" width="1672" height="941" loading="lazy" decoding="async">
+        <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h6a3 3 0 0 1 3 3v7M3 8V4M21 16h-6a3 3 0 0 0-3 3v0M21 16v4M9 4h6M15 20h6"/></svg></span>
+        <div class="pw-body">
+          <div class="pw-head">
+            <span class="pw-title-en" aria-hidden="true">Piping Works</span>
+            <h3 class="pw-title" data-en="Piping Works">أعمال الأنابيب</h3>
+            <span class="pw-rule" aria-hidden="true"></span>
           </div>
+          <p class="pw-text" data-en="Installation, fitting, alignment, assembly, modification and replacement in accordance with technical specifications and project requirements.">تركيب الأنابيب وتجهيزها وضبط محاذاتها وتجميعها وتعديلها واستبدالها وفق المواصفات الفنية ومتطلبات المشاريع.</p>
+          <p class="pw-text-en" dir="ltr" lang="en" aria-hidden="true">Installation, fitting, alignment, assembly, modification and replacement in accordance with technical specifications and project requirements.</p>
         </div>
-        <div class="why-row why-reveal" style="--i:2">
-          <span class="why-index" aria-hidden="true">03</span>
-          <div class="why-row-body">
-            <div class="why-row-head">
-              <h4 data-en="Systems we establish.">أنظمة نؤسسها.</h4>
-              <button type="button" class="why-icon" aria-expanded="false" aria-controls="why-details-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg></button>
-            </div>
-            <div class="why-row-details" id="why-details-2">
-              <p data-en="Clear systems and processes that keep every project on track.">أنظمة وعمليات واضحة تضمن سير كل مشروع بانتظام.</p>
-            </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WELDING WORKS banner (under PIPING WORKS) -->
+  <section class="pw pw--weld" id="welding-works">
+    <div class="wrap">
+      <article class="pw-banner reveal">
+        <img class="pw-photo" src="assets/welding-works.jpg" srcset="assets/welding-works-800.jpg 800w, assets/welding-works.jpg 1672w" sizes="(max-width:860px) 92vw, 1240px" alt="Welding works — welder using an arc welding torch on a steel plate" width="1672" height="941" loading="lazy" decoding="async">
+        <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div class="pw-body">
+          <div class="pw-head">
+            <span class="pw-title-en" aria-hidden="true">Welding Works</span>
+            <h3 class="pw-title" data-en="Welding Works">أعمال اللحام</h3>
+            <span class="pw-rule" aria-hidden="true"></span>
           </div>
+          <p class="pw-text" data-en="Welding of piping systems and steel structures using suitable welding processes in accordance with technical specifications and project requirements.">لحام الأنابيب والهياكل المعدنية باستخدام عمليات اللحام الملائمة، وفق المواصفات الفنية ومتطلبات المشاريع.</p>
+          <p class="pw-text-en" dir="ltr" lang="en" aria-hidden="true">Welding of piping systems and steel structures using suitable welding processes in accordance with technical specifications and project requirements.</p>
         </div>
-        <div class="why-row why-reveal" style="--i:3">
-          <span class="why-index" aria-hidden="true">04</span>
-          <div class="why-row-body">
-            <div class="why-row-head">
-              <h4 data-en="Relationships we grow.">علاقات ننميها.</h4>
-              <button type="button" class="why-icon" aria-expanded="false" aria-controls="why-details-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></button>
-            </div>
-            <div class="why-row-details" id="why-details-3">
-              <p data-en="Long-term relationships built on trust with every client.">علاقات طويلة الأمد مبنية على الثقة مع كل عميل.</p>
-            </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FABRICATION WORKS banner (under WELDING WORKS) -->
+  <section class="pw pw--fab" id="fabrication-works">
+    <div class="wrap">
+      <article class="pw-banner reveal">
+        <img class="pw-photo" src="assets/fabrication-works.jpg" srcset="assets/fabrication-works-800.jpg 800w, assets/fabrication-works.jpg 1672w" sizes="(max-width:860px) 92vw, 1240px" alt="Fabrication works — galvanized steel beams and columns with bolted connections" width="1672" height="941" loading="lazy" decoding="async">
+        <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 19h16M12 5v14M8 5v3M16 5v3M8 19v-3M16 19v-3"/></svg></span>
+        <div class="pw-body">
+          <div class="pw-head">
+            <span class="pw-title-en" aria-hidden="true">Fabrication Works</span>
+            <h3 class="pw-title" data-en="Fabrication Works">التصنيع المعدني</h3>
+            <span class="pw-rule" aria-hidden="true"></span>
+          </div>
+          <p class="pw-text" data-en="Metal fabrication, including material preparation, cutting, shaping, fabrication and assembly of piping and structural components, in accordance with approved drawings, technical specifications and project requirements.">أعمال تجهيز المواد المعدنية وقصها وتشكيلها وتصنيع وتجميع مكونات الأنابيب والهياكل المعدنية، وفق الرسومات المعتمدة والمواصفات الفنية ومتطلبات المشاريع.</p>
+          <p class="pw-text-en" dir="ltr" lang="en" aria-hidden="true">Metal fabrication, including material preparation, cutting, shaping, fabrication and assembly of piping and structural components, in accordance with approved drawings, technical specifications and project requirements.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SUPPORT SERVICE -->
+  <section class="support" id="support">
+    <div class="wrap">
+      <div class="section-head support-head reveal">
+        <h2 data-en="Support Service">خدمة مساندة</h2>
+      </div>
+
+      <div class="support-card reveal">
+        <span class="support-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+        </span>
+        <span class="service-name service-name-lg support-name" data-en="Construction &amp; Maintenance">أعمال الإنشاءات والصيانة</span>
+        <p class="support-text" data-en="Undertaking construction and maintenance works to meet diverse project needs, in accordance with approved specifications, quality standards, and safety requirements.">تنفيذ أعمال الإنشاءات والصيانة بما يلبي احتياجات المشاريع وتنوع متطلباتها وفق المواصفات المعتمدة ومعايير الجودة والسلامة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR COMMITMENT -->
+  <section class="commitment" id="commitment">
+    <div class="wrap">
+      <div class="section-head cm-head reveal">
+        <h2 data-en="Our Commitment">التزامنا</h2>
+      </div>
+
+      <div class="cm-card reveal">
+        <span class="cm-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>
+        </span>
+
+        <ol class="cm-flow">
+          <li class="cm-step"><span class="cm-step-num" aria-hidden="true">01</span><span class="cm-step-text" data-en="Understand requirements">نفهم المتطلبات</span></li>
+          <li class="cm-step"><span class="cm-step-num" aria-hidden="true">02</span><span class="cm-step-text" data-en="Assess feasibility">نقيّم الإمكانات</span></li>
+          <li class="cm-step cm-step-final"><span class="cm-step-num" aria-hidden="true">03</span><span class="cm-step-text" data-en="Then we commit">ثم نلتزم</span></li>
+        </ol>
+
+        <div class="cm-body">
+          <p class="cm-statement" data-en="We assess project requirements and execution feasibility before making commitments, with due consideration for applicable quality, safety, and technical requirements.">نحرص على فهم متطلبات المشاريع وتقييم إمكانات التنفيذ قبل الالتزام بها، مع مراعاة متطلبات الجودة والسلامة والمواصفات الفنية ذات العلاقة.</p>
+          <div class="cm-considers">
+            <span class="cm-considers-label" data-en="With due consideration for">مع مراعاة</span>
+            <ul class="cm-chips">
+              <li data-en="Quality">الجودة</li>
+              <li data-en="Safety">السلامة</li>
+              <li data-en="Technical specifications">المواصفات الفنية</li>
+            </ul>
           </div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- HOW WE WORK -->
   <section class="process dot-field" id="process">
@@ -434,12 +552,16 @@
         <p data-en="Every project begins with a clear understanding and ends with a clear delivery.">كل مشروع يبدأ بفهم واضح، وينتهي بتسليم واضح.</p>
       </div>
 
+      <div class="process-stage">
+      <!-- To add a step: copy one whole <button class="process-circle"> block below, then change
+           style="--i:N" (next number), data-num, data-title-*, data-text-*, the icon <svg>, the num <span> and the label.
+           The "/0N" counter, progress rail and notch update by themselves. If the row gets wider than the screen
+           it becomes swipeable (touch) / draggable (mouse) automatically. -->
       <div class="process-circles">
         <button type="button" class="process-circle reveal" style="--i:0" data-process-circle
           data-num="01"
           data-title-ar="نفهم" data-title-en="Understand"
-          data-text-ar="نراجع نطاق العمل والرسومات والمواصفات والمتطلبات الفنية." data-text-en="We review the scope of work, drawings, specifications, and technical requirements."
-          aria-haspopup="dialog">
+          data-text-ar="نراجع نطاق العمل والرسومات والمواصفات والمتطلبات الفنية." data-text-en="We review the scope of work, drawings, specifications, and technical requirements.">
           <span class="process-circle-ring">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>
           </span>
@@ -450,8 +572,7 @@
         <button type="button" class="process-circle reveal" style="--i:1" data-process-circle
           data-num="02"
           data-title-ar="نخطط" data-title-en="Plan"
-          data-text-ar="نحدد منهجية التنفيذ والموارد ومتطلبات السلامة والجودة." data-text-en="We define the execution methodology, resources, safety requirements, and quality standards."
-          aria-haspopup="dialog">
+          data-text-ar="نحدد منهجية التنفيذ والموارد ومتطلبات السلامة والجودة." data-text-en="We define the execution methodology, resources, safety requirements, and quality standards.">
           <span class="process-circle-ring">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h5"/></svg>
           </span>
@@ -462,8 +583,7 @@
         <button type="button" class="process-circle reveal" style="--i:2" data-process-circle
           data-num="03"
           data-title-ar="ننفذ" data-title-en="Execute"
-          data-text-ar="نحوّل الخطة إلى عمل منظم وفق المتطلبات المعتمدة." data-text-en="We turn the plan into organized work, in accordance with the approved requirements."
-          aria-haspopup="dialog">
+          data-text-ar="نحوّل الخطة إلى عمل منظم وفق المتطلبات المعتمدة." data-text-en="We turn the plan into organized work, in accordance with the approved requirements.">
           <span class="process-circle-ring">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.96 17.7a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 13a1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 6.96a1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.03 2.2l.06.06A1.7 1.7 0 0 0 8.96 2.6a1.7 1.7 0 0 0 1.04-1.56V1a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.04 2.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V7a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 13z"/></svg>
           </span>
@@ -474,8 +594,7 @@
         <button type="button" class="process-circle reveal" style="--i:3" data-process-circle
           data-num="04"
           data-title-ar="نفحص" data-title-en="Inspect"
-          data-text-ar="نتحقق من جودة الأعمال ومطابقتها للمتطلبات والاختبارات ذات العلاقة." data-text-en="We verify the quality of the work, its compliance with requirements, and all relevant testing procedures."
-          aria-haspopup="dialog">
+          data-text-ar="نتحقق من جودة الأعمال ومطابقتها للمتطلبات والاختبارات ذات العلاقة." data-text-en="We verify the quality of the work, its compliance with requirements, and all relevant testing procedures.">
           <span class="process-circle-ring">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
           </span>
@@ -486,8 +605,7 @@
         <button type="button" class="process-circle reveal" style="--i:4" data-process-circle
           data-num="05"
           data-title-ar="نسلّم" data-title-en="Deliver"
-          data-text-ar="نستكمل الأعمال ومتطلبات التسليم وفق نطاق المشروع." data-text-en="We complete the works and all handover requirements in accordance with the project scope."
-          aria-haspopup="dialog">
+          data-text-ar="نستكمل الأعمال ومتطلبات التسليم وفق نطاق المشروع." data-text-en="We complete the works and all handover requirements in accordance with the project scope.">
           <span class="process-circle-ring">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>
           </span>
@@ -495,6 +613,18 @@
           <span class="process-circle-label" data-en="Deliver">نسلّم</span>
         </button>
       </div>
+
+      <!-- inline detail for the active step (filled by process-3d.js) -->
+      <div class="process-detail reveal" id="processDetail" role="tabpanel">
+        <span class="process-detail-notch" aria-hidden="true"></span>
+        <div class="process-detail-num" aria-hidden="true"><b id="processDetailNum">01</b><small>/05</small></div>
+        <div class="process-detail-body">
+          <h3 id="processDetailTitle"></h3>
+          <p id="processDetailText"></p>
+        </div>
+        <span class="process-detail-bar" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
 
       <p class="process-closing reveal" data-en="Every step is carefully considered, because the result begins long before it becomes visible.">كل خطوة محسوبة، لأن النتيجة تبدأ قبل أن تظهر.</p>
     </div>
@@ -618,59 +748,12 @@
     </div>
   </section>
 
-  <!-- SUPPORT SERVICE -->
-  <section class="support" id="support">
-    <div class="wrap">
-      <div class="section-head support-head reveal">
-        <h2 data-en="Support Service">خدمة مساندة</h2>
-      </div>
-
-      <div class="support-card reveal">
-        <span class="support-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
-        </span>
-        <span class="service-name service-name-lg support-name" data-en="Maintenance">الصيانة</span>
-        <p class="support-text" data-en="We deploy specialized maintenance teams—for short- or long-term contracts—tailored to the scope and requirements of each facility.">نقوم بتجهيز فرق صيانة متخصصة — لعقود قصيرة أو طويلة الأمد — حسب نطاق كل منشأة ومتطلباتها.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- OUR VALUES -->
-  <section class="core-values" id="our-values">
-    <div class="wrap">
-      <div class="section-head cv-head reveal">
-        <h2 data-en="Our Values">قيمنا</h2>
-        <p data-en="Values that govern our decisions from our very first project, and grow stronger with every project we take on.">قيمٌ تحكم قراراتنا منذ أول مشروع، ونزداد بها رسوخاً مع كل مشروع.</p>
-      </div>
-      <div class="cv-grid">
-        <article class="cv-card reveal" style="--i:0">
-          <span class="cv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-          <h3 class="cv-title" data-en="Safety">السلامة</h3>
-          <p class="cv-text" data-en="We safeguard people’s safety above every other consideration; no schedule or cost outranks it.">نصون سلامة الإنسان قبل كل اعتبار، فلا يعلو عليها جدولٌ ولا تكلفة.</p>
-        </article>
-        <article class="cv-card reveal" style="--i:1">
-          <span class="cv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></svg></span>
-          <h3 class="cv-title" data-en="Integrity">النزاهة</h3>
-          <p class="cv-text" data-en="We honor trust in word and deed, and promise only what we can deliver.">نؤدي الأمانة في القول والعمل، فلا نعد إلا بما نفي به.</p>
-        </article>
-        <article class="cv-card reveal" style="--i:2">
-          <span class="cv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.5 14.4A5 5 0 0 1 21 19v1"/></svg></span>
-          <h3 class="cv-title" data-en="Teamwork">العمل الجماعي</h3>
-          <p class="cv-text" data-en="We work with our clients and partners as one team, because a project’s success is built by every hand that contributes to it.">نتكاتف مع عملائنا وشركائنا فريقاً واحداً، فنجاح المشروع ثمرة كل يدٍ شاركت فيه.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
   <!-- OUR VISION -->
   <section class="focus" id="focus" hidden>
     <div class="wrap">
       <div class="focus-copy reveal stagger-children">
         <div class="eyebrow" data-en="Our Vision">رؤيتنا</div>
-        <h2 data-en="To see our reputation grow in tandem with our capabilities.">أن يكبر الاسم بقدر ما تكبر القدرة.</h2>
-        <p data-en="To establish MI Arabia as a trusted name in piping, welding, and fabrication, while steadily expanding our capabilities to undertake increasingly specialized and complex projects over time.">أن تكون MI Arabia اسماً موثوقاً في أعمال الأنابيب واللحام والتلفيق، وأن تنمو قدراتنا بخطى ثابتة تُمكّننا من تقديم أعمال أكثر تخصصاً وتعقيداً مع مرور الوقت.</p>
-        <p class="focus-highlight" data-en="We aspire to make a genuine contribution to the Kingdom’s industrial development under Vision 2030, and to extend our impact into more specialized industrial sectors as our expertise and capabilities grow.">ونطمح أن يكون لنا إسهامٌ حقيقي في مسيرة التنمية الصناعية التي تشهدها المملكة ضمن رؤية 2030، وأن يمتد أثرنا مستقبلاً إلى قطاعات صناعية أكثر تخصصاً، كلما نمت خبراتنا وقدراتنا.</p>
+        <h2 data-en="To build a trusted Saudi organization that develops its capabilities, broadens its business horizons, and continues to grow without compromising its founding principles.">بناء كيان سعودي موثوق تتطور قدراته وتتسع آفاق أعماله ويواصل نموه دون أن يتخلى عن المبادئ التي تأسس عليها.</h2>
       </div>
     </div>
   </section>
@@ -820,8 +903,7 @@
       <!-- OUR MISSION (part of Our Approach, no nav link) -->
       <div class="section-head mission-head reveal" hidden>
         <div class="eyebrow" data-en="Our Mission">رسالتنا</div>
-        <h2 data-en="Our commitment in every project.">التزامنا في كل مشروع.</h2>
-        <p data-en="MI Arabia is committed to executing high-quality piping, welding, and fabrication work, prioritizing safety above all else, upholding integrity in everything we say and do, and fostering a spirit of teamwork with our clients and partners—from planning through to delivery.">تلتزم MI Arabia بتنفيذ أعمال الأنابيب واللحام والتلفيق بجودةٍ عالية، مع وضع السلامة في مقدمة أولوياتنا، والنزاهة في كل ما نقول ونفعل، والعمل بروح الفريق مع عملائنا وشركائنا — من التخطيط وحتى التسليم.</p>
+        <h2 data-en="To provide contracting services that meet project requirements and create value for clients through understanding their needs, responsible execution, collective effort, and continuous capability development.">تقديم خدمات مقاولات تلبي متطلبات المشاريع وتحقق قيمة لعملائنا، من خلال فهم احتياجاتهم، والعمل بمسؤولية وتكامل الجهود، والتطوير المستمر لقدراتنا.</h2>
       </div>
     </div>
   </section>
@@ -1159,21 +1241,6 @@
   </div>
 </div>
 
-<!-- PROCESS STEP MODAL (opened from the "How We Work" circles) -->
-<div class="modal-overlay process-modal-overlay" id="processModalOverlay">
-  <div class="modal-box process-modal-box" role="dialog" aria-modal="true" aria-labelledby="processModalTitle">
-    <button type="button" class="modal-close" data-close-modal aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="process-modal-head">
-      <span class="process-modal-icon" id="processModalIcon" aria-hidden="true"></span>
-      <span class="process-modal-num" id="processModalNum"></span>
-    </div>
-    <h3 id="processModalTitle"></h3>
-    <p id="processModalText"></p>
-  </div>
-</div>
-
 <!-- REQUEST MODAL -->
 <div class="modal-overlay" id="requestModalOverlay">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
@@ -1315,7 +1382,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-config.js?v=1"></script>
 <script src="assets/js/data-service.js?v=4"></script>
-<script src="assets/js/script.js?v=19"></script>
+<script src="assets/js/script.js?v=22"></script>
 <script src="assets/js/glow-dots-bg.js?v=9"></script>
 <script src="assets/js/sparks-bg.js?v=10"></script>
 <script type="module" src="assets/js/pipe-rack-bg.js?v=10"></script>
@@ -1491,6 +1558,6 @@
 })();
 </script>
 <script src="assets/js/kicker-3d.js?v=3"></script>
-<script src="assets/js/process-3d.js?v=1"></script>
+<script src="assets/js/process-3d.js?v=3"></script>
 </body>
 </html>

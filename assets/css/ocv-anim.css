@@ -1,0 +1,147 @@
+/* =====================================================================
+   OUR CORE VALUES (قيمنا المؤسسية) — motion layer.
+   Pure CSS, GPU-only (transform / opacity), triggered by the existing
+   .reveal -> .in scroll observer. Layout/colours stay in style.css.
+   - Safety banner: slides in, shield draws itself, pulse rings, light sweep
+   - Cards: staggered pop-in from alternating sides, drifting corner glow,
+     tab shine sweep + floating icon, bottom glow bar + icon wiggle on hover
+   ===================================================================== */
+
+/* ---------- Safety banner ---------- */
+.ocv-safety.reveal.in{
+  animation:ocv-drop .9s cubic-bezier(.2,.8,.2,1) backwards;
+}
+@keyframes ocv-drop{
+  from{ opacity:0; transform:translateY(-34px) scale(.97); }
+  to  { opacity:1; transform:none; }
+}
+/* light sweep across the banner */
+.ocv-safety::after{
+  content:""; position:absolute; top:0; bottom:0; inset-inline-start:-40%;
+  width:32%; pointer-events:none;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent);
+  transform:skewX(-18deg) translateX(-120%);
+  opacity:0;
+}
+.ocv-safety.in::after{ animation:ocv-sweep 7s ease-in-out 1.2s infinite; }
+html[dir="rtl"] .ocv-safety.in::after{ animation-name:ocv-sweep-rtl; }
+@keyframes ocv-sweep{
+  0%,62%{ opacity:0; transform:skewX(-18deg) translateX(-120%); }
+  70%{ opacity:1; }
+  100%{ opacity:0; transform:skewX(-18deg) translateX(560%); }
+}
+@keyframes ocv-sweep-rtl{
+  0%,62%{ opacity:0; transform:skewX(18deg) translateX(120%); }
+  70%{ opacity:1; }
+  100%{ opacity:0; transform:skewX(18deg) translateX(-560%); }
+}
+/* shield: draws itself, then floats; rings pulse out of it */
+.ocv-safety-icon{ position:relative; }
+.ocv-safety-icon::before,
+.ocv-safety-icon::after{
+  content:""; position:absolute; inset:-6%; border-radius:50%;
+  border:2px solid currentColor; opacity:0; pointer-events:none;
+}
+.ocv-safety.in .ocv-safety-icon::before{ animation:ocv-ring 3.2s ease-out 1.1s infinite; }
+.ocv-safety.in .ocv-safety-icon::after { animation:ocv-ring 3.2s ease-out 2.2s infinite; }
+@keyframes ocv-ring{
+  0%{ opacity:.55; transform:scale(.75); }
+  100%{ opacity:0; transform:scale(1.7); }
+}
+.ocv-safety-icon svg path{ stroke-dasharray:90; stroke-dashoffset:90; }
+.ocv-safety.in .ocv-safety-icon svg path:nth-child(1){ animation:ocv-draw 1.3s ease .35s forwards; }
+.ocv-safety.in .ocv-safety-icon svg path:nth-child(2){ animation:ocv-draw .7s ease 1.3s forwards; }
+@keyframes ocv-draw{ to{ stroke-dashoffset:0; } }
+.ocv-safety.in .ocv-safety-icon svg{ animation:ocv-float 4.5s ease-in-out 2s infinite; }
+@keyframes ocv-float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-5px); }
+}
+/* title + text follow the banner in */
+.ocv-safety.in .ocv-safety-title{ animation:ocv-rise .7s ease .35s backwards; }
+.ocv-safety.in .ocv-safety-text { animation:ocv-rise .7s ease .5s backwards; }
+@keyframes ocv-rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+/* ---------- Value cards ---------- */
+.ocv-card{ --dx:-46px; --rot:-2.5deg; }
+html[dir="rtl"] .ocv-card{ --dx:46px; --rot:2.5deg; }
+.ocv-card:nth-child(even){ --dx:46px; --rot:2.5deg; }
+html[dir="rtl"] .ocv-card:nth-child(even){ --dx:-46px; --rot:-2.5deg; }
+
+.ocv-card.reveal.in{
+  animation:ocv-pop .85s cubic-bezier(.2,.85,.25,1.05) calc(var(--i, 0) * .13s) backwards;
+}
+@keyframes ocv-pop{
+  from{ opacity:0; transform:translate(var(--dx), 36px) scale(.9) rotate(var(--rot)); }
+  to  { opacity:1; transform:none; }
+}
+
+/* drifting glow in the card corner (behind the content) */
+.ocv-card::before{
+  content:""; position:absolute; z-index:0; pointer-events:none;
+  width:70%; aspect-ratio:1; border-radius:50%;
+  inset-block-end:-35%; inset-inline-start:-20%;
+  background:radial-gradient(closest-side, rgba(var(--accent-pop-rgb),.22), transparent 70%);
+  opacity:.7;
+  animation:ocv-glow 7s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i, 0) * -1.6s);
+}
+@keyframes ocv-glow{
+  from{ transform:translate(0,0) scale(.9); opacity:.45; }
+  to  { transform:translate(18%,-14%) scale(1.15); opacity:.85; }
+}
+.ocv-card > *:not(.ocv-tab){ position:relative; z-index:1; }
+
+/* bottom glow bar grows on hover */
+.ocv-card::after{
+  content:""; position:absolute; z-index:1; pointer-events:none;
+  inset-inline:12%; bottom:0; height:2px; border-radius:2px;
+  background:linear-gradient(90deg, transparent, var(--accent-pop), transparent);
+  transform:scaleX(0); opacity:0;
+  transition:transform .5s ease, opacity .5s ease;
+}
+.ocv-card:hover::after{ transform:scaleX(1); opacity:1; }
+
+/* tab: periodic shine + floating icon, wiggle on hover */
+.ocv-tab{ overflow:hidden; }
+.ocv-tab::after{
+  content:""; position:absolute; top:0; bottom:0; inset-inline-start:0; width:45%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform:translateX(-160%) skewX(-20deg);
+}
+html[dir="rtl"] .ocv-tab::after{ transform:translateX(160%) skewX(20deg); }
+.in > .ocv-tab::after, .ocv-card.in .ocv-tab::after{ animation:ocv-shine 5.5s ease-in-out infinite; animation-delay:calc(var(--i, 0) * .7s + 1.4s); }
+.pw-banner.in .ocv-tab::after{ animation:ocv-shine 5.5s ease-in-out 1.6s infinite; }
+@keyframes ocv-shine{
+  0%,70%{ transform:translateX(-160%) skewX(-20deg); }
+  100%{ transform:translateX(420%) skewX(-20deg); }
+}
+html[dir="rtl"] .in > .ocv-tab::after,
+html[dir="rtl"] .ocv-card.in .ocv-tab::after,
+html[dir="rtl"] .pw-banner.in .ocv-tab::after{ animation-name:ocv-shine-rtl; }
+@keyframes ocv-shine-rtl{
+  0%,70%{ transform:translateX(160%) skewX(20deg); }
+  100%{ transform:translateX(-420%) skewX(20deg); }
+}
+.ocv-card .ocv-tab svg{ position:relative; z-index:1; }
+.ocv-card.in .ocv-tab svg{ animation:ocv-float 4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -.9s); }
+.ocv-card:hover .ocv-tab svg{ animation:ocv-wiggle .7s ease; }
+@keyframes ocv-wiggle{
+  0%,100%{ transform:rotate(0) scale(1); }
+  30%{ transform:rotate(-14deg) scale(1.18); }
+  65%{ transform:rotate(9deg) scale(1.12); }
+}
+
+/* title colour pulse on hover */
+.ocv-title{ transition:letter-spacing .35s ease; }
+.ocv-card:hover .ocv-title{ letter-spacing:.02em; }
+html[dir="rtl"] .ocv-card:hover .ocv-title{ letter-spacing:0; }
+
+@media (prefers-reduced-motion: reduce){
+  .ocv-safety.reveal.in, .ocv-card.reveal.in,
+  .ocv-safety.in .ocv-safety-title, .ocv-safety.in .ocv-safety-text{ animation:none; }
+  .ocv-safety::after, .ocv-safety-icon::before, .ocv-safety-icon::after,
+  .ocv-tab::after, .ocv-card::before{ animation:none !important; display:none; }
+  .ocv-safety-icon svg path{ stroke-dashoffset:0; animation:none !important; }
+  .ocv-safety.in .ocv-safety-icon svg, .ocv-card.in .ocv-tab svg{ animation:none; }
+}
