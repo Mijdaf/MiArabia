@@ -11,7 +11,7 @@
 }
 .pw-banner{
   --pw-r:var(--ocv-r, clamp(14px,1.67vw,24px));
-  --pw-blue:#0000aa;      /* brand primary */
+  --pw-blue:#263685;      /* brand primary */
   --pw-blue-2:#00007a;    /* deeper shade of the brand primary */
   position:relative; overflow:hidden; isolation:isolate;
   display:flex; align-items:stretch;
@@ -142,4 +142,16 @@ html[lang="en"] .pw-text-en{ display:none; }
   .pw-banner, .pw-photo{ transition:none; }
   .pw-banner:hover{ transform:none; }
   .pw-banner:hover .pw-photo{ transform:none; }
+}
+
+/* ---------- divider between the three works banners ---------- */
+.pw + .pw{ padding-top:0; }
+.pw + .pw .wrap::before{
+  content:"";
+  display:block;
+  height:5px;
+  margin:0 auto clamp(40px,5vw,72px);
+  background:
+    linear-gradient(var(--accent-pop), var(--accent-pop)) center / clamp(60px,8vw,110px) 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--border-strong) 18%, var(--border-strong) 82%, transparent) center / 100% 1px no-repeat;
 }

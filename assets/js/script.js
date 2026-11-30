@@ -2044,7 +2044,8 @@
   }
 
   const heroTitle = document.querySelector('.hero h1');
-  const sectionTitles = titles.filter(el => el !== heroTitle);
+  // "من نحن" (#why) shows its heading instantly — no typewriter there.
+  const sectionTitles = titles.filter(el => el !== heroTitle && !el.closest('#why'));
 
   // Hero titles are typed by the hero slider itself (every slide, each time it
   // becomes active) — see typeHeroTitle() in the hero slider block below.
@@ -2590,7 +2591,7 @@
 // tatweel (ـ) inside words — the way Arabic typography justifies. The clean text
 // always stays in data-ar, so switching language / resizing just re-renders it.
 (function(){
-  const paras = Array.from(document.querySelectorAll('#why .section-head p'));
+  const paras = Array.from(document.querySelectorAll('#why .about-copy p'));
   if(!paras.length) return;
 
   const TAT = 'ـ';

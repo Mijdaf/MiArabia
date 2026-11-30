@@ -145,11 +145,11 @@
 html:not([data-theme="dark"]){
   --calm-hue:240;
   --calm-hi:#164dcc;
-  --calm-base:#0000aa;
-  --calm-lo:#0000aa;
-  --calm-dk1:#0000aa;    /* tile depth layers */
-  --calm-dk2:#0000aa;
-  --calm-rgb:0,0,170;
+  --calm-base:#263685;
+  --calm-lo:#263685;
+  --calm-dk1:#263685;    /* tile depth layers */
+  --calm-dk2:#263685;
+  --calm-rgb:38,54,133;
 }
 
 /* ---- 1) capability tree ---- */
@@ -177,14 +177,14 @@ html:not([data-theme="dark"]) .k3d-pulse{
   fill:#cdd8f2; filter:drop-shadow(0 0 3px rgba(var(--calm-rgb),.35));
 }
 html:not([data-theme="dark"]) .k3d-orb{
-  background:radial-gradient(circle at 32% 30%, #cdd8f2, var(--calm-base) 50%, #0000aa);
+  background:radial-gradient(circle at 32% 30%, #cdd8f2, var(--calm-base) 50%, #263685);
   box-shadow:0 0 10px 2px rgba(var(--calm-rgb),.35);
 }
 html:not([data-theme="dark"]) .k3d-ring{ border-color:rgba(var(--calm-rgb),.5); }
 html:not([data-theme="dark"]) .k3d-ring.r2{ border-color:rgba(var(--calm-rgb),.35); }
 html:not([data-theme="dark"]) .k3d-ring::after{ box-shadow:0 0 5px 1px rgba(var(--calm-rgb),.45); }
 html:not([data-theme="dark"]) .k3d-dust{
-  background:#0000aa; box-shadow:0 0 5px rgba(var(--calm-rgb),.35);
+  background:#263685; box-shadow:0 0 5px rgba(var(--calm-rgb),.35);
 }
 
 /* ---- 2) "تعرّف علينا" tiles ---- */
@@ -211,25 +211,25 @@ html:not([data-theme="dark"]) .id-ring::after{
 }
 
 /* light mode: welder mascot's trousers follow the soft orange accent */
-html:not([data-theme="dark"]) #wdLegNf{ stroke:#0000aa; }
+html:not([data-theme="dark"]) #wdLegNf{ stroke:#263685; }
 
 /* =====================================================================
-   LIGHT MODE — flat #0000aa: no glows, no gradients, no extra tints
+   LIGHT MODE — flat #263685: no glows, no gradients, no extra tints
    ===================================================================== */
-html:not([data-theme="dark"]) .k3d .about-kicker-sub .spec-pill.is-active{ background:#0000aa; box-shadow:none; animation:none; }
+html:not([data-theme="dark"]) .k3d .about-kicker-sub .spec-pill.is-active{ background:#263685; box-shadow:none; animation:none; }
 html:not([data-theme="dark"]) .k3d-slab,
 html:not([data-theme="dark"]) .k3d-slab[style*="-4"]{ box-shadow:none; }
 html:not([data-theme="dark"]) .k3d-line{ filter:none; }
-html:not([data-theme="dark"]) .k3d-pulse{ filter:none; fill:#0000aa; }
-html:not([data-theme="dark"]) .k3d-orb{ background:#0000aa; box-shadow:none; }
+html:not([data-theme="dark"]) .k3d-pulse{ filter:none; fill:#263685; }
+html:not([data-theme="dark"]) .k3d-orb{ background:#263685; box-shadow:none; }
 html:not([data-theme="dark"]) .k3d-ring::after,
 html:not([data-theme="dark"]) .k3d-dust{ box-shadow:none; }
-html:not([data-theme="dark"]) .k3d-dust{ background:#0000aa; }
+html:not([data-theme="dark"]) .k3d-dust{ background:#263685; }
 html:not([data-theme="dark"]) .k3d .about-kicker-sub .spec-pill-label{ text-shadow:none; }
-html:not([data-theme="dark"]) .id-tile{ background:#0000aa; box-shadow:none; }
+html:not([data-theme="dark"]) .id-tile{ background:#263685; box-shadow:none; }
 html:not([data-theme="dark"]) .id-icon{ filter:none; }
 html:not([data-theme="dark"]) .id-shadow{ background:none; }
-html:not([data-theme="dark"]) .id-ring::after{ background:#0000aa; box-shadow:none; }
+html:not([data-theme="dark"]) .id-ring::after{ background:#263685; box-shadow:none; }
 @media (hover:hover){
   html:not([data-theme="dark"]) .id-item:hover .id-tile{ box-shadow:none; }
 }
@@ -262,10 +262,10 @@ html:not([data-theme="dark"]) .id-ring::after{
 }
 @media (hover:hover){
   html:not([data-theme="dark"]) .id-item:hover{
-    --calm-dk1:#0000aa; --calm-dk2:#0000aa; --calm-rgb:0,0,170;
+    --calm-dk1:#263685; --calm-dk2:#263685; --calm-rgb:38,54,133;
   }
   html:not([data-theme="dark"]) .id-item:hover .id-tile,
-  html:not([data-theme="dark"]) .id-item:hover .id-ring::after{ background:#0000aa; }
+  html:not([data-theme="dark"]) .id-item:hover .id-ring::after{ background:#263685; }
 }
 
 

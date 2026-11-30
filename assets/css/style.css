@@ -26,19 +26,19 @@
   :root{
     color-scheme:light;
     /* ---- LIGHT THEME PALETTE (brand colour palette) ----
-       #0000aa primary (100%) · #164dcc secondary (75%) · #fd572b accent (50%)
+       #263685 primary (100%) · #164dcc secondary (75%) · #fd572b accent (50%)
        #ffffff base (65%) · #000000 text (30%). Dark theme overrides below. */
-    --navy:#0000aa;
+    --navy:#263685;
     --navy-deep:#000032;
     --black:#000000;
     --steel:#164dcc;
-    --orange:#0000aa;
-    --orange-rgb:0,0,170;
+    --orange:#263685;
+    --orange-rgb:38,54,133;
     --accent-hi:#164dcc;
-    --accent-lo:#0000aa;
+    --accent-lo:#263685;
     --accent-hover:#164dcc;
-    --accent-dk1:#0000aa;
-    --accent-dk2:#0000aa;
+    --accent-dk1:#263685;
+    --accent-dk2:#263685;
     --accent-tint:#cdd8f2;
     --accent-tint-2:#e6ecf9;
     --pop-ink:#d9420f;
@@ -110,7 +110,7 @@
     --accent-pop-rgb:253,87,43;
     --pop-ink:#fd572b;
     --qa-item-border:rgba(255,255,255,0.14);
-    --navy:#0000aa;
+    --navy:#263685;
     --steel:#164dcc;
     color-scheme:dark;
     --page-bg:#000032;      /* existing --navy-deep */
@@ -3815,11 +3815,11 @@
   footer{
     position:relative;
     overflow:hidden;
-    background:color-mix(in srgb, var(--black) 68%, transparent);
+    background:#000;
     color:#b7bcd6;
     padding:56px 0 26px;
   }
-  html[data-theme="dark"] footer{background:color-mix(in srgb, var(--black) 34%, transparent);}
+  html[data-theme="dark"] footer{background:#000;}
   /* Decorative construction illustration (Lottie), tucked in a corner
      behind the real footer content — purely ambient, never interactive. */
   .footer-lottie{
@@ -5133,7 +5133,7 @@ html:not([data-theme="dark"]) .qa-welder{
 }
 
 
-/* Light theme: the hero, ticker and footer stay dark navy, where #0000aa would vanish,
+/* Light theme: the hero, ticker and footer stay dark navy, where #263685 would vanish,
    so there the palette's orange (#fd572b) is used as the accent for contrast. */
 html:not([data-theme="dark"]) .hero,
 html:not([data-theme="dark"]) .ticker,
@@ -5150,7 +5150,7 @@ html:not([data-theme="dark"]) footer{
 
 /* =====================================================================
    LIGHT THEME — COLOUR BALANCE (break the "all blue" feel)
-   Roles:  white = base · black = headings/body · #0000aa/#164dcc = structure
+   Roles:  white = base · black = headings/body · #263685/#164dcc = structure
            (nav, icons, cards, tiles) · #fd572b = highlights, CTAs, numbers,
            eyebrows, underlines, hover states. Dark theme is untouched.
    ===================================================================== */
@@ -5167,7 +5167,7 @@ html:not([data-theme="dark"]) #ambientGlow{
 
 /* progress bar: blue -> orange */
 html:not([data-theme="dark"]) .scroll-progress{
-  background:linear-gradient(90deg, #0000aa, #164dcc 55%, #fd572b);
+  background:linear-gradient(90deg, #263685, #164dcc 55%, #fd572b);
 }
 
 /* primary call-to-action = orange, hover = secondary blue */
@@ -5209,7 +5209,7 @@ html:not([data-theme="dark"]) .process-closing::before{
   background:linear-gradient(90deg, var(--accent-pop), color-mix(in srgb, var(--accent-pop) 30%, transparent));
 }
 html:not([data-theme="dark"]) .service-card-front::before{
-  background:linear-gradient(90deg, #0000aa, #164dcc 55%, #fd572b);
+  background:linear-gradient(90deg, #263685, #164dcc 55%, #fd572b);
 }
 html:not([data-theme="dark"]) .contact-form::before{
   background:linear-gradient(90deg, var(--accent-pop), var(--navy) 70%);
@@ -5351,8 +5351,8 @@ html body .eyebrow::before{ display:none !important; }
   padding:clamp(18px,2.4vw,34px) var(--ocv-pad);
   margin-bottom:var(--ocv-gap);
   border-radius:var(--ocv-r); color:#fff;
-  background:linear-gradient(135deg, #0000aa 0%, #164dcc 100%);
-  box-shadow:0 26px 50px -30px rgba(0,0,170,.65);
+  background:linear-gradient(135deg, #263685 0%, #164dcc 100%);
+  box-shadow:0 26px 50px -30px rgba(38,54,133,.65);
 }
 html[data-theme="dark"] .ocv-safety{
   background:linear-gradient(135deg, rgba(var(--orange-rgb),.24), rgba(var(--orange-rgb),.05) 70%), color-mix(in srgb, var(--surface) 92%, transparent);
@@ -5407,3 +5407,85 @@ html[dir="ltr"] .ocv-tab{ clip-path:polygon(0 0, 100% 0, 100% 100%, 22% 100%); }
    each line is its own block, stretched to the same length. */
 .kj-line{ display:block; white-space:nowrap; text-align:justify; text-align-last:justify; }
 .kj-line.kj-last{ text-align-last:start; }
+
+
+/* =====================================================================
+   EYEBROW — plain word, no container
+   Every section label (.eyebrow) is now just a word: blue text with an
+   orange underline. The pill (background, glow, border, dotted/gloss
+   overlay, diamond) is gone.
+   The hero label (.hero-eyebrow) is a different class and is untouched.
+   `:not(#x)` only raises specificity so this wins over the many older
+   !important padding/background rules above (phone / desktop / LTR / RTL).
+   ===================================================================== */
+html[dir] body .eyebrow.eyebrow:not(#x){
+  --eb-blue:#164dcc;            /* light theme */
+  --eb-line:#fd572b;            /* orange underline */
+  --eb-ls:0em;                  /* letter-spacing (Arabic = none) */
+
+  position:relative !important;
+  overflow:visible !important;
+  isolation:auto !important;
+  background:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding-block:4px 8px !important;   /* bottom room = gap above the underline */
+  padding-inline:0 !important;
+  line-height:1.3 !important;
+  color:var(--eb-blue) !important;
+  letter-spacing:var(--eb-ls) !important;
+}
+html[dir="ltr"] body .eyebrow.eyebrow:not(#x){ --eb-ls:.12em; }
+html[data-theme="dark"] body .eyebrow.eyebrow:not(#x){ --eb-blue:#5b8dff; }   /* lighter blue so it reads on dark */
+
+/* the orange underline (re-uses ::after, which used to be the gloss overlay) */
+html[dir] body .eyebrow.eyebrow:not(#x)::after{
+  content:"" !important;
+  position:absolute !important;
+  inset:auto 0 0 0 !important;
+  height:3px !important;
+  border-radius:3px !important;
+  background:var(--eb-line) !important;
+  background-size:auto !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+  z-index:auto !important;
+  pointer-events:none;
+}
+/* LTR: the last letter carries trailing letter-spacing — keep the line flush with the visible word */
+html[dir="ltr"] body .eyebrow.eyebrow:not(#x)::after{ inset-inline-end:var(--eb-ls) !important; }
+
+/* no diamond */
+html[dir] body .eyebrow.eyebrow:not(#x)::before{ display:none !important; }
+
+
+/* EYEBROW — a bit larger and bolder (plain-word version).
+   Arabic + the Tajawal "MI ARABIA" label use Tajawal 700; the Latin mono
+   labels use IBM Plex Mono 600 (its heaviest loaded weight, so no fake bold). */
+html[dir] body .eyebrow.eyebrow:not(#x){
+  font-size:16px !important;
+  font-weight:700 !important;
+}
+html[dir="ltr"] body .eyebrow.eyebrow:not(#x):not(.eyebrow-brand){ font-weight:600 !important; }
+@media (min-width:721px){
+  html[dir] body .eyebrow.eyebrow:not(#x){ font-size:18px !important; }
+}
+
+/* section eyebrows (everything except the hero label): a bit bigger + heavier */
+html body .eyebrow.eyebrow:not(#x):not(.hero-eyebrow){ font-size:18px !important; font-weight:800 !important; }
+@media (min-width:721px){
+  html[dir] body .eyebrow.eyebrow:not(#x):not(.hero-eyebrow){ font-size:21px !important; font-weight:800 !important; }
+}
+
+/* "MI ARABIA" tag above "نبني ما يمكن الاعتماد عليه": centred */
+#about .about-copy > .eyebrow{ display:flex; width:fit-content; margin-inline:auto !important; align-self:center; justify-self:center; }
+
+/* ---------- lighter subtitles (site-wide) ---------- */
+.section-head p,
+.hero p.lede,
+.service-card h3.service-subtitle,
+.service-card-front h3.service-subtitle,
+.cm-sub-ar, .cm-sub-en,
+.about-kicker-sub,
+.contact-signature-sub{ font-weight:400 !important; }

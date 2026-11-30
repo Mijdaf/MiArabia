@@ -1,0 +1,30 @@
+/* =====================================================================
+   Eyebrow shake — every section label (.eyebrow) and hero label
+   (.hero-eyebrow) gives a quick horizontal wiggle every few seconds,
+   and again on hover. Uses the individual `translate` / `rotate`
+   properties so it never fights the existing `transform` reveals.
+   ===================================================================== */
+@keyframes eyebrowShake{
+  0%, 22%, 100%{ translate:0 0; rotate:0deg; }
+  4%  { translate:-5px 0; rotate:-1.2deg; }
+  8%  { translate: 5px 0; rotate: 1.2deg; }
+  12% { translate:-4px 0; rotate:-.9deg; }
+  16% { translate: 4px 0; rotate: .9deg; }
+  19% { translate:-2px 0; rotate:-.4deg; }
+}
+.eyebrow,
+.hero-eyebrow{
+  animation:eyebrowShake 4.5s ease-in-out infinite;
+}
+.eyebrow:hover,
+.hero-eyebrow:hover{
+  animation:eyebrowShake .6s ease-in-out;
+}
+/* modal labels keep their own drop-in animation */
+.id-modal-box .eyebrow,
+.process-modal-box .eyebrow{ animation:none; }
+
+@media (prefers-reduced-motion:reduce){
+  .eyebrow, .hero-eyebrow,
+  .eyebrow:hover, .hero-eyebrow:hover{ animation:none; }
+}

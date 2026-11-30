@@ -36,7 +36,7 @@
   const STOPS_BLUE = [                    // light theme: same cooling curve in blue
     { t: 0.00, r: 240, g: 240, b: 255 }, // white-hot
     { t: 0.35, r: 110, g: 110, b: 255 }, // hot light-blue
-    { t: 0.70, r: 0,   g: 0,   b: 170 }, // brand blue (#0000aa)
+    { t: 0.70, r: 38,  g: 54,  b: 133 }, // brand blue (#263685)
     { t: 1.00, r: 0,   g: 0,   b: 70 },  // dying ember
   ];
   let STOPS = STOPS_BLUE;

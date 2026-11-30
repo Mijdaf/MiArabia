@@ -145,3 +145,30 @@ html[dir="rtl"] .ocv-card:hover .ocv-title{ letter-spacing:0; }
   .ocv-safety-icon svg path{ stroke-dashoffset:0; animation:none !important; }
   .ocv-safety.in .ocv-safety-icon svg, .ocv-card.in .ocv-tab svg{ animation:none; }
 }
+
+/* =====================================================================
+   VALUE CARDS — flat grey card, navy tab, Arabic block + English block.
+   Same layout on phone and desktop (2x2, everything scales with clamp()).
+   Fonts are the site's own (Tajawal) with no weight / spacing overrides.
+   ===================================================================== */
+.ocv-card{
+  --navy:#263685;
+  border:0; border-radius:0;
+  background:#efefef;
+  gap:clamp(4px,.5vw,8px);
+  padding:clamp(50px,5.6vw,80px) clamp(10px,2.1vw,30px) clamp(12px,1.6vw,22px);
+  align-items:stretch;
+}
+html[data-theme="dark"] .ocv-card{ background:color-mix(in srgb, var(--surface) 92%, transparent); }
+.ocv-card:hover{ border-color:transparent; box-shadow:0 22px 40px -26px rgba(38,54,133,.55); }
+.ocv-card::before{ background:radial-gradient(closest-side, rgba(38,54,133,.14), transparent 70%); }
+.ocv-card::after{ background:linear-gradient(90deg, transparent, var(--navy), transparent); }
+.ocv-card .ocv-tab{ background:var(--navy); }
+.ocv-card .ocv-tab svg{ width:clamp(24px,3vw,44px); height:clamp(24px,3vw,44px); }
+
+.ocv-card .ocv-title,.ocv-card .ocv-title-en{ margin:0; line-height:1.3; color:var(--navy); font-size:clamp(16px,1.9vw,27px); font-weight:800; }
+html[data-theme="dark"] .ocv-card .ocv-title, html[data-theme="dark"] .ocv-card .ocv-title-en{ color:var(--heading); }
+.ocv-card .ocv-text,.ocv-card .ocv-text-en{ margin:0; line-height:1.7; text-align:start; font-size:clamp(12.5px,1.36vw,19px); font-weight:500; }
+.ocv-en{ margin-top:clamp(6px,.9vw,12px); display:flex; flex-direction:column; gap:clamp(4px,.5vw,8px); text-align:left; }
+/* English mode: the main block already switches to English, hide the duplicate */
+html[lang="en"] .ocv-en{ display:none; }

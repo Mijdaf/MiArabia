@@ -1,221 +1,84 @@
 /* =====================================================================
-   WHO ARE WE? (من نحن؟) — split "story" layout.
-   Start side: eyebrow + headline with the brand name highlighted.
-   End side: the three statements as a numbered vertical timeline whose
-   line draws itself and whose nodes pop in one after another.
-   Same content as before; no extra copy (numerals only).
+   WHO ARE WE? (من نحن؟) — brochure layout.
+   Photo column (start of the page, always on the LEFT) with a slanted
+   orange band on top and a slanted navy shape at the bottom; text column on
+   the RIGHT: the eyebrow, then three plain paragraphs (no cards, no numbers).
+   Arabic shows the Arabic text (kashida-justified), English shows English.
+   Same geometry in both languages.
    ===================================================================== */
 .about-grid{
+  --ab-navy:#263685;
+  --ab-orange:#fd572b;
+  direction:ltr;                           /* columns never flip: photo left, text right */
   display:grid;
-  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-  gap:clamp(32px,6vw,96px);
-  align-items:center;
-  margin-bottom:clamp(44px,5.5vw,80px);
-}
-.about-head{ margin:0; max-width:none; }
-.why .about-head h2{
-  font-size:clamp(26px,3.1vw,44px); line-height:1.3; margin-top:16px;
-}
-.about-brand{
-  background:linear-gradient(90deg, var(--accent-pop), var(--accent-hi, var(--accent-pop)));
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent; color:transparent;
-  font-weight:800; letter-spacing:.01em;
-  padding-inline:.04em;
-}
-
-/* ---------- timeline ---------- */
-.about-steps{
-  --node:clamp(38px,3.4vw,46px);
-  --gap-x:clamp(14px,1.6vw,24px);
-  --node-top:clamp(16px,1.8vw,24px);
-  --row-gap:clamp(18px,2.2vw,30px);
-  list-style:none; margin:0; padding:0;
-  padding-inline-start:calc(var(--node) + var(--gap-x));
+  grid-template-columns:minmax(0,5.2fr) minmax(0,7fr);
+  grid-template-areas:
+    "photo head"
+    "photo copy";
+  grid-template-rows:auto 1fr;
+  column-gap:clamp(24px,3.6vw,60px);
+  row-gap:clamp(14px,1.6vw,22px);
+  align-items:start;
   position:relative;
-  display:flex; flex-direction:column; gap:var(--row-gap);
+  margin:0;
 }
-/* neutralise the generic 3D .reveal on the list itself (children animate) */
-.about-steps.reveal{ transform:none; transition:none; opacity:1; will-change:auto; }
+/* the text column keeps the page language's own direction */
+html[dir="rtl"] .about-head, html[dir="rtl"] .about-copy{ direction:rtl; }
+html[dir="ltr"] .about-head, html[dir="ltr"] .about-copy{ direction:ltr; }
 
-/* connector from each node down to the next one (none after the last) */
-.about-step:not(:last-child)::after{
-  content:""; position:absolute; z-index:0;
-  inset-inline-start:calc(-1 * (var(--node) / 2 + var(--gap-x) + 1px));
-  top:calc(var(--node-top) + var(--node) / 2);
-  height:calc(100% + var(--row-gap));
-  width:2px; border-radius:2px;
-  background:linear-gradient(to bottom, var(--accent-pop), rgba(var(--accent-pop-rgb),.3));
-  transform:scaleY(0); transform-origin:top center;
+.about-head{ grid-area:head; margin:0; max-width:none; align-self:end; position:relative; z-index:1; }
+.about-copy{ grid-area:copy; position:relative; z-index:1; min-width:0; display:flex; flex-direction:column; gap:clamp(20px,2.3vw,32px); }
+.about-copy p{
+  margin:0; color:var(--text); font-weight:500;
+  font-size:clamp(16px,1.6vw,22px); line-height:1.95;
+  text-align:start; overflow-wrap:anywhere;
 }
-.about-steps.in .about-step:not(:last-child)::after{
-  animation:ab-line .7s cubic-bezier(.3,.7,.2,1) calc(var(--i, 0) * .45s + .55s) forwards;
-}
-@keyframes ab-line{ to{ transform:scaleY(1); } }
+html[lang="en"] .about-copy p{ line-height:1.75; }
 
-.about-step{ position:relative; }
-.about-num{
-  position:absolute; z-index:1;
-  inset-inline-start:calc(-1 * (var(--node) + var(--gap-x)));
-  top:var(--node-top);
-  width:var(--node); height:var(--node); border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-size:clamp(12px,1.05vw,14.5px); font-weight:800; letter-spacing:.04em;
-  color:var(--pop-ink);
-  background:var(--surface);
-  border:2px solid var(--accent-pop);
-  box-shadow:0 0 0 0 rgba(var(--accent-pop-rgb),.5);
-  opacity:0; transform:scale(.4);
+/* ---------- photo: portrait crop, exactly as tall as the text column ----------
+   The figure stretches over BOTH grid rows (eyebrow + paragraphs), so its top
+   lines up with the eyebrow and its bottom with the last line of text.
+   Slanted orange band on top, slanted navy shape at the bottom; the picture
+   sits between them (nothing hides the man) and is cropped to fit. */
+.about-photo{
+  grid-area:photo; margin:0; position:relative; isolation:isolate; overflow:hidden;
+  align-self:stretch;
+  min-height:clamp(420px,41vw,640px);      /* safety net if the text is very short */
 }
-.about-steps.in .about-num{
-  animation:
-    ab-node .6s cubic-bezier(.2,.9,.3,1.3) calc(var(--i) * .45s + .25s) forwards,
-    ab-pulse 3.4s ease-out calc(var(--i) * .45s + 1.6s) infinite;
+.about-photo::before,              /* orange wedge, top: thick on the left, thin on the right */
+.about-photo::after{               /* navy wedge, bottom: rises toward the right */
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
 }
-@keyframes ab-node{ to{ opacity:1; transform:scale(1); } }
-@keyframes ab-pulse{
-  0%{ box-shadow:0 0 0 0 rgba(var(--accent-pop-rgb),.45); }
-  70%,100%{ box-shadow:0 0 0 14px rgba(var(--accent-pop-rgb),0); }
+.about-photo::before{
+  background:var(--ab-orange);
+  clip-path:polygon(0 0, 100% 0, 100% 1.6%, 0 5.9%);
 }
-
-.about-card{
-  position:relative; overflow:hidden;
-  padding:clamp(18px,2vw,28px) clamp(18px,2.2vw,32px);
-  border-radius:var(--ocv-r, clamp(14px,1.67vw,24px));
-  border:1px solid var(--border-strong);
-  background:linear-gradient(180deg, rgba(var(--orange-rgb),.07), transparent 75%), var(--surface);
-  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-  opacity:0; transform:translateX(var(--ab-dx, 36px));
+.about-photo::after{
+  background:var(--ab-navy);
+  clip-path:polygon(0 95%, 100% 84.5%, 100% 100%, 0 100%);
 }
-html[dir="rtl"] .about-card{ --ab-dx:-36px; }
-html[dir="ltr"] .about-card{ --ab-dx:36px; }
-html[data-theme="dark"] .about-card{
-  background:linear-gradient(180deg, rgba(var(--orange-rgb),.11), rgba(var(--orange-rgb),.02) 75%), color-mix(in srgb, var(--surface) 92%, transparent);
-}
-.about-steps.in .about-card{
-  animation:ab-card .8s cubic-bezier(.2,.85,.25,1) calc(var(--i) * .45s + .3s) forwards;
-}
-@keyframes ab-card{ to{ opacity:1; transform:none; } }
-.about-card:hover{
-  border-color:rgba(var(--accent-pop-rgb),.6);
-  box-shadow:0 22px 44px -26px rgba(var(--accent-pop-rgb),.5);
-}
-.about-step:hover .about-num{ background:var(--accent-pop); color:#fff; }
-.about-num{ transition:background .3s ease, color .3s ease; }
-
-/* accent edge on the start side of each card */
-.about-card::before{
-  content:""; position:absolute; inset-block:0; inset-inline-start:0; width:3px;
-  background:linear-gradient(to bottom, var(--accent-pop), transparent);
-  opacity:.8;
-}
-.about-card p{
-  margin:0; color:var(--text-soft);
-  font-size:clamp(15px,1.3vw,18.5px); line-height:1.95; font-weight:400;
-}
-html[lang="en"] .about-card p{ line-height:1.75; }
-/* first statement is the lead */
-.about-step:first-child .about-card{
-  border-color:rgba(var(--accent-pop-rgb),.35);
-}
-.about-step:first-child .about-card p{
-  color:var(--text); font-weight:500;
-  font-size:clamp(16.5px,1.6vw,23px); line-height:1.85;
-}
-html[lang="en"] .about-step:first-child .about-card p{ line-height:1.65; }
-
-/* ---------- phones / tablets ---------- */
-@media (max-width:900px){
-  .about-grid{ grid-template-columns:1fr; gap:28px; }
-  .why .about-head h2{ font-size:clamp(24px,6.6vw,34px); }
-}
-
-@media (prefers-reduced-motion: reduce){
-  .about-step::after{ transform:none; animation:none !important; }
-  .about-num{ opacity:1; transform:none; animation:none !important; }
-  .about-card{ opacity:1; transform:none; animation:none !important; }
-}
-
-/* =====================================================================
-   Background photo behind the "Who Are We?" block: faded, with soft
-   (feathered) edges so it never shows a hard border. Mirrored in RTL so
-   the engineer always looks toward the headline.
-   ===================================================================== */
-.about-grid{ position:relative; isolation:isolate; }
-.about-bg{
-  position:absolute; z-index:-1; pointer-events:none;
-  inset:-14% -9%;
-  opacity:0;
-  transition:opacity 1.6s ease .2s;
-  /* feathered on every side: elliptical fade, no straight edge anywhere */
-  -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 38%, rgba(0,0,0,.55) 66%, transparent 100%);
-          mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 38%, rgba(0,0,0,.55) 66%, transparent 100%);
-}
-.about-grid:has(.about-steps.in) .about-bg{ opacity:.5; }
-html[data-theme="dark"] .about-grid:has(.about-steps.in) .about-bg{ opacity:.42; }
-.about-bg img{
+/* the picture fills the whole frame and runs UNDER both wedges (full-bleed);
+   zoomed so the helmet spans the frame width and the face sits at the left edge */
+.about-photo img{
+  position:absolute; inset:0; z-index:1;
   width:100%; height:100%; display:block;
-  object-fit:cover; object-position:42% 40%;
-  filter:saturate(.95);
+  object-fit:cover; object-position:58% 50%;
 }
-html[dir="rtl"] .about-bg img{ transform:scaleX(-1); }
 
-/* let a little of the photo through the cards, keep the text crisp */
-.about-card{
-  background:linear-gradient(180deg, rgba(var(--orange-rgb),.06), transparent 75%), color-mix(in srgb, var(--surface) 70%, transparent);
-  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
-}
-html[data-theme="dark"] .about-card{
-  background:linear-gradient(180deg, rgba(var(--orange-rgb),.10), rgba(var(--orange-rgb),.02) 75%), color-mix(in srgb, var(--surface) 78%, transparent);
-}
-.about-head h2{ text-shadow:0 2px 18px color-mix(in srgb, var(--surface) 80%, transparent); }
-
+/* ---------- phones / tablets: eyebrow, photo, then text ---------- */
 @media (max-width:900px){
-  .about-bg{ inset:-4% -30%; }
-  .about-grid:has(.about-steps.in) .about-bg{ opacity:.55; }
-  html[data-theme="dark"] .about-grid:has(.about-steps.in) .about-bg{ opacity:.6; }
-  .about-card{ background:linear-gradient(180deg, rgba(var(--orange-rgb),.06), transparent 75%), color-mix(in srgb, var(--surface) 58%, transparent); }
-  html[data-theme="dark"] .about-card{
-    background:linear-gradient(180deg, rgba(var(--orange-rgb),.10), rgba(var(--orange-rgb),.02) 75%), color-mix(in srgb, var(--surface) 66%, transparent);
+  .about-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:"head" "photo" "copy";
+    grid-template-rows:auto;
+    row-gap:22px;
   }
-}
-@media (prefers-reduced-motion: reduce){ .about-bg{ transition:none; } }
-
-/* =====================================================================
-   "Who Are We?" cards - ALL SCREEN SIZES: no timeline (no numbered nodes,
-   no vertical line). The three statements are plain full-width cards with
-   the same box, the same thick bright text and even spacing.
-   ===================================================================== */
-.about-steps{ padding-inline-start:0; width:100%; }
-.about-num,
-.about-step:not(:last-child)::after{ display:none !important; }
-.about-step{ width:100%; min-width:0; }
-.about-card{
-  width:100%; box-sizing:border-box;
-  --ab-dx:0px;                        /* fade/rise in place, no sideways slide */
-  transform:translateY(16px);
-}
-html[dir="rtl"] .about-card,
-html[dir="ltr"] .about-card{ --ab-dx:0px; }
-/* the first card is no longer the "lead": same border, size, weight, colour */
-.about-step:first-child .about-card{ border-color:var(--border-strong); }
-.about-card p,
-.about-step:first-child .about-card p{
-  color:var(--text); font-weight:500;
-  font-size:clamp(15px,1.3vw,18.5px); line-height:1.95;
-  overflow-wrap:anywhere;
-}
-html[lang="en"] .about-card p,
-html[lang="en"] .about-step:first-child .about-card p{ line-height:1.75; }
-
-/* phones / small screens: tighter box and fixed text size */
-@media (max-width:900px){
-  .about-steps{ gap:14px; }
-  .about-card{ padding:18px 20px; }
-  .about-card p,
-  .about-step:first-child .about-card p{ font-size:15.5px; line-height:1.9; }
-  html[lang="en"] .about-card p,
-  html[lang="en"] .about-step:first-child .about-card p{ line-height:1.7; }
+  .about-head{ align-self:auto; }
+  .about-photo{ align-self:auto; min-height:0; aspect-ratio:4 / 4.4; }
+  .about-photo img{ object-position:57% 50%; }
+  .about-copy{ gap:18px; }
+  .about-copy p{ font-size:15.5px; line-height:1.9; }
+  html[lang="en"] .about-copy p{ line-height:1.7; }
 }
 
 /* =====================================================================
@@ -248,3 +111,17 @@ body.identity-focus #why{ opacity:1 !important; pointer-events:auto; }
 /* the four-row list under the "Who Are We?" block was removed, so the
    grid is now the last thing in the section: no extra gap under it */
 .why .about-grid:last-child{ margin-bottom:0; }
+
+/* =====================================================================
+   قيمنا المؤسسية: the title is now just an eyebrow tag (same as "من نحن؟"),
+   sitting at the START of the row: right in Arabic, left in English.
+   ===================================================================== */
+.ocv .ocv-head{
+  max-width:none; text-align:start;
+  margin-bottom:clamp(26px,3.3vw,48px);
+}
+.ocv .ocv-head .eyebrow{ margin-inline:0 !important; align-self:flex-start; justify-self:start; }
+@media (max-width:720px){
+  .ocv .ocv-head{ text-align:center; }
+  .ocv .ocv-head .eyebrow{ margin-inline:auto !important; align-self:center; }
+}

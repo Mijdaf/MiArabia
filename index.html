@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>
-  // Always start in dark mode by default. If the visitor has explicitly
-  // toggled light mode before, honor that saved choice; otherwise ignore
-  // the OS/browser color-scheme preference and stay dark.
+  // Always start in light mode by default. Dark mode is applied only if the
+  // visitor has explicitly toggled it before (saved in localStorage);
+  // the OS/browser color-scheme preference is ignored.
   (function(){
     try {
-      const saved = localStorage.getItem('mijdaf-theme');
-      if (saved !== 'light') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch(e) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+      if (localStorage.getItem('mijdaf-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch(e) {}
   })();
 </script>
 <title>مي أرابيا للمقاولات العامة — مقاولات عامة وخدمات صناعية</title>
@@ -25,13 +24,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=100">
-<link rel="stylesheet" href="assets/css/kicker-3d.css?v=20">
-<link rel="stylesheet" href="assets/css/process-3d.css?v=10">
-<link rel="stylesheet" href="assets/css/piping-banner.css?v=11">
-<link rel="stylesheet" href="assets/css/ocv-anim.css?v=1">
-<link rel="stylesheet" href="assets/css/about-story.css?v=12">
-<link rel="stylesheet" href="assets/css/commitment.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=104">
+<link rel="stylesheet" href="assets/css/kicker-3d.css?v=21">
+<link rel="stylesheet" href="assets/css/process-simple.css?v=1">
+<link rel="stylesheet" href="assets/css/piping-banner.css?v=13">
+<link rel="stylesheet" href="assets/css/ocv-anim.css?v=4">
+<link rel="stylesheet" href="assets/css/about-story.css?v=28">
+<link rel="stylesheet" href="assets/css/commitment.css?v=9">
+<link rel="stylesheet" href="assets/css/eyebrow-shake.css?v=1">
 </head>
 <body>
 <!-- colour filter: re-tints the (orange) cursor mark to #164dcc in the light theme -->
@@ -61,10 +61,6 @@
       <a href="#process">
         <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 6a2 2 0 1 0 .01 0zM4 18h16M4 18a2 2 0 1 0 .01 0zM20 6a2 2 0 1 1-.01 0zM20 18a2 2 0 1 1-.01 0zM12 6v12"/></svg></span>
         <span class="nav-label" data-en="How We Work">كيف نعمل؟</span>
-      </a>
-      <a href="#services">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
-        <span class="nav-label" data-en="Services">خدماتنا</span>
       </a>
       <a href="#identity" class="nav-link-mobile-only">
         <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span>
@@ -165,7 +161,7 @@
         <h1 data-en-html="Precision execution for &lt;em&gt;demanding&lt;/em&gt; industrial sites.">تنفيذ دقيق لمواقع صناعية <em>عالية التطلبات</em>.</h1>
         <p class="lede" data-en="MiArabia delivers integrated contracting solutions — piping, welding &amp; fabrication, maintenance and manpower — engineered to meet every project requirement with efficiency and consistent quality.">تقدّم مي أرابيا حلولاً متكاملة في المقاولات — أعمال الأنابيب، اللحام والتصنيع، الصيانة، والقوى العاملة — مصممة لتلبية احتياجات كل مشروع بكفاءة وجودة عالية.</p>
         <div class="hero-actions">
-          <a href="#services" class="btn btn-primary" data-magnetic data-ripple><span data-en="Explore our services">استكشف خدماتنا</span>
+          <a href="#piping-works" class="btn btn-primary" data-magnetic data-ripple><span data-en="Explore our services">استكشف خدماتنا</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -185,7 +181,7 @@
         <p class="hero-title" role="heading" aria-level="2" data-en="Pipes installed with precision, from the first meter.">أنابيب تُركَّب بدقة، من أول متر.</p>
         <p class="lede" data-en="Qualified crews handle and install pipework on major industrial sites to the highest quality standards.">فرق مؤهّلة تتولى مناولة وتركيب الأنابيب في المواقع الصناعية الكبرى وفق أعلى معايير الجودة.</p>
         <div class="hero-actions">
-          <a href="#services" class="btn btn-primary" data-magnetic data-ripple><span data-en="Piping Works &amp; Installation">أعمال الأنابيب والتركيب</span>
+          <a href="#piping-works" class="btn btn-primary" data-magnetic data-ripple><span data-en="Piping Works &amp; Installation">أعمال الأنابيب والتركيب</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -298,25 +294,17 @@
   <section class="why" id="why">
     <div class="wrap">
       <div class="about-grid">
-        <div class="about-bg" aria-hidden="true"><img src="assets/about-bg.jpg" srcset="assets/about-bg-900.jpg 900w, assets/about-bg.jpg 1672w" sizes="(max-width:900px) 100vw, 1300px" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
+        <figure class="about-photo reveal" aria-hidden="true">
+          <img src="assets/about-bg.jpg" srcset="assets/about-bg-900.jpg 900w, assets/about-bg.jpg 1672w" sizes="(max-width:900px) 100vw, 1100px" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </figure>
         <div class="section-head about-head reveal">
           <div class="eyebrow" data-en="Who Are We?">من نحن؟</div>
-          <h2 data-en-html="<span class=&quot;about-brand&quot;>Mi Arabia</span> is the brand of Mijdaf Al-Arabia for General Contracting."><span class="about-brand">Mi Arabia</span> هي العلامة التجارية لمجداف العربية للمقاولات العامة.</h2>
         </div>
-        <ol class="about-steps reveal">
-          <li class="about-step" style="--i:0">
-            <span class="about-num" aria-hidden="true">01</span>
-            <div class="about-card" style="--i:0"><p data-en="It is a Saudi establishment focused on piping, metal fabrication, and welding, alongside construction and maintenance work in line with project scope and requirements.">وهي منشأة سعودية تركز على أعمال الأنابيب والتصنيع المعدني واللحام، إلى جانب أعمال الإنشاءات والصيانة وفق طبيعة المشاريع ومتطلباتها.</p></div>
-          </li>
-          <li class="about-step" style="--i:1">
-            <span class="about-num" aria-hidden="true">02</span>
-            <div class="about-card" style="--i:1"><p data-en="Mi Arabia was founded with the ambition to build a business on clear principles and create meaningful value for its clients. We believe successful professional relationships are built through credibility, responsibility, and the fulfillment of commitments.">تأسست مجداف العربية انطلاقاً من طموح بناء أعمال تقوم على مبادئ واضحة وتقدم قيمة حقيقية لعملائها. ونؤمن بأن نجاح العلاقات المهنية يقوم على المصداقية في التعامل، وتحمل المسؤولية، والوفاء بالالتزامات.</p></div>
-          </li>
-          <li class="about-step" style="--i:2">
-            <span class="about-num" aria-hidden="true">03</span>
-            <div class="about-card" style="--i:2"><p data-en="We seek to develop our capabilities, strengthen our presence in the contracting sector, and broaden our business horizons through measured growth while remaining true to our founding principles.">ونسعى إلى تطوير قدراتنا، وتعزيز حضورنا في قطاع المقاولات، وتوسيع آفاق أعمالنا بخطى مدروسة، مع المحافظة على المبادئ التي تأسست عليها المؤسسة.</p></div>
-          </li>
-        </ol>
+        <div class="about-copy reveal">
+          <p data-en="Mi Arabia is the brand of Mijdaf Al-Arabia for General Contracting, a Saudi establishment focused on piping, metal fabrication, and welding, alongside construction and maintenance work in line with project scope and requirements.">Mi Arabia هي العلامة التجارية لمجداف العربية للمقاولات العامة، وهي منشأة سعودية تركز على أعمال الأنابيب والتصنيع المعدني واللحام، إلى جانب أعمال الإنشاءات والصيانة وفق طبيعة المشاريع ومتطلباتها.</p>
+          <p data-en="Mi Arabia was founded with the ambition to build a business on clear principles and create meaningful value for its clients. We believe successful professional relationships are built through credibility, responsibility, and the fulfillment of commitments.">تأسست مجداف العربية انطلاقاً من طموح بناء أعمال تقوم على مبادئ واضحة وتقدم قيمة حقيقية لعملائها. ونؤمن بأن نجاح العلاقات المهنية يقوم على المصداقية في التعامل، وتحمل المسؤولية، والوفاء بالالتزامات.</p>
+          <p data-en="We seek to develop our capabilities, strengthen our presence in the contracting sector, and broaden our business horizons through measured growth while remaining true to our founding principles.">ونسعى إلى تطوير قدراتنا، وتعزيز حضورنا في قطاع المقاولات، وتوسيع آفاق أعمالنا بخطى مدروسة، مع المحافظة على المبادئ التي تأسست عليها المؤسسة.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -398,39 +386,59 @@
   <!-- OUR CORE VALUES (قيمنا المؤسسية): Safety banner + four value cards -->
   <section class="ocv" id="institutional-values">
     <div class="wrap">
-      <div class="section-head id-head reveal">
-        <div class="eyebrow eyebrow-brand" data-en="MI ARABIA">OUR CORE VALUES</div>
-        <h2 data-en="Our Core Values">قيمنا المؤسسية</h2>
+      <div class="section-head ocv-head reveal">
+        <div class="eyebrow" data-en="Our Core Values">قيمنا المؤسسية</div>
       </div>
 
       <div class="ocv-safety reveal">
-        <div class="ocv-safety-body">
-          <h3 class="ocv-safety-title" data-en="Safety">السلامة</h3>
-          <p class="ocv-safety-text" data-en="We prioritize the safety of people and worksites and seek to promote safe practices in line with project requirements.">نضع سلامة الأفراد ومواقع العمل ضمن أولوياتنا، ونعمل على تعزيز الممارسات الآمنة وفق متطلبات المشاريع.</p>
+        <div class="ocv-safety-side">
+          <span class="ocv-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span class="ocv-safety-label" dir="ltr" lang="en">Safety :</span>
         </div>
-        <span class="ocv-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+
+        <div class="ocv-safety-body" dir="rtl" lang="ar">
+          <h3 class="ocv-safety-title">السلامة :</h3>
+          <p class="ocv-safety-text">نضع سلامة الأفراد ومواقع العمل ضمن أولوياتنا، ونعمل على تعزيز الممارسات الآمنة وفق متطلبات المشاريع.</p>
+          <p class="ocv-safety-text-en" dir="ltr" lang="en">We prioritize the safety of people and worksites and seek to promote safe practices in line with project requirements.</p>
+        </div>
       </div>
 
       <div class="ocv-grid">
         <article class="ocv-card reveal" style="--i:0">
-          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12.5C8 9.4 4.6 7.2 4.6 4.6A3.1 3.1 0 0 1 10 2.8L12 4.6l2-1.8a3.1 3.1 0 0 1 5.4 1.8c0 2.6-3.4 4.8-7.4 7.9z" transform="translate(0 1)"/><path d="M3 21l5-6.5 3 1.5 3-1.5 4 3.5M7 21l4-3M11 21l4-3M3.5 13.5l3 2"/></svg></span>
           <h3 class="ocv-title" data-en="Mutual Trust">الثقة المتبادلة</h3>
           <p class="ocv-text" data-en="We build relationships through mutual respect, clear communication, and fulfilled commitments.">نبني علاقاتنا على الاحترام المتبادل والتواصل الواضح والوفاء بالالتزامات.</p>
+          <div class="ocv-en" dir="ltr" lang="en">
+            <h4 class="ocv-title-en">Mutual Trust</h4>
+            <p class="ocv-text-en">We build relationships through mutual respect, clear communication, and fulfilled commitments.</p>
+          </div>
         </article>
         <article class="ocv-card reveal" style="--i:1">
-          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></svg></span>
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 1.6v3.4c0 2.4-1.6 4-4 5-2.4-1-4-2.6-4-5V3.6z"/><path d="M10.4 7l1.2 1.2 2-2.4"/><path d="M2 16l3.5-3 4 1 2.5-1.5 2.5 1.5 4-1 3.5 3M2 16l4 4 2 .8M22 16l-4 4-2 .8M9 21l2-1.5M13 21l-2-1.5"/></svg></span>
           <h3 class="ocv-title" data-en="Integrity">النزاهة</h3>
           <p class="ocv-text" data-en="We act with honesty and clarity and take responsibility for our commitments.">نلتزم بالصدق والوضوح في تعاملاتنا ونتحمل مسؤولية ما نتعهد به.</p>
+          <div class="ocv-en" dir="ltr" lang="en">
+            <h4 class="ocv-title-en">Integrity</h4>
+            <p class="ocv-text-en">We act with honesty and clarity and take responsibility for our commitments.</p>
+          </div>
         </article>
         <article class="ocv-card reveal" style="--i:2">
-          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22v-5.5L6.2 13a1.1 1.1 0 0 1 1.9-1.1L9 13.5V9.6a1.1 1.1 0 0 1 2.2 0v-.4a1.1 1.1 0 0 1 2.2 0v.4a1.1 1.1 0 0 1 2.2 0V16l-1 6z"/><path d="M12 2v2.4M5.5 4.8l1.7 1.7M18.5 4.8l-1.7 1.7M2.6 9.5h2.4M19 9.5h2.4"/></svg></span>
           <h3 class="ocv-title" data-en="Empowerment">التمكين</h3>
           <p class="ocv-text" data-en="We encourage initiative and responsibility while seeking to develop people’s capabilities.">نشجع المبادرة وتحمل المسؤولية ونسعى إلى تطوير قدرات الأفراد.</p>
+          <div class="ocv-en" dir="ltr" lang="en">
+            <h4 class="ocv-title-en">Empowerment</h4>
+            <p class="ocv-text-en">We encourage initiative and responsibility while seeking to develop people’s capabilities.</p>
+          </div>
         </article>
         <article class="ocv-card reveal" style="--i:3">
-          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.5 14.4A5 5 0 0 1 21 19v1"/></svg></span>
+          <span class="ocv-tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.8"/><path d="M10.9 4.7l.8.9 1.6-1.8"/><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="14" r="2.3"/><circle cx="19" cy="14" r="2.3"/><path d="M7.6 21v-1.6a4.4 4.4 0 0 1 8.8 0V21M1.5 21v-1a3.5 3.5 0 0 1 3.5-3.5M22.5 21v-1a3.5 3.5 0 0 0-3.5-3.5"/></svg></span>
           <h3 class="ocv-title" data-en="Teamwork">العمل الجماعي</h3>
           <p class="ocv-text" data-en="We value combined expertise and united efforts in achieving shared goals.">نؤمن بأن تكامل الخبرات وتوحيد الجهود يدعمان تحقيق الأهداف المشتركة.</p>
+          <div class="ocv-en" dir="ltr" lang="en">
+            <h4 class="ocv-title-en">Teamwork</h4>
+            <p class="ocv-text-en">We value combined expertise and united efforts in achieving shared goals.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -496,16 +504,20 @@
   <!-- SUPPORT SERVICE -->
   <section class="support" id="support">
     <div class="wrap">
-      <div class="section-head support-head reveal">
-        <h2 data-en="Support Service">خدمة مساندة</h2>
-      </div>
+      <div class="cm-card reveal">
+        <span class="cm-shape" aria-hidden="true"></span>
 
-      <div class="support-card reveal">
-        <span class="support-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
-        </span>
-        <span class="service-name service-name-lg support-name" data-en="Construction &amp; Maintenance">أعمال الإنشاءات والصيانة</span>
-        <p class="support-text" data-en="Undertaking construction and maintenance works to meet diverse project needs, in accordance with approved specifications, quality standards, and safety requirements.">تنفيذ أعمال الإنشاءات والصيانة بما يلبي احتياجات المشاريع وتنوع متطلباتها وفق المواصفات المعتمدة ومعايير الجودة والسلامة.</p>
+        <div class="cm-ar" dir="rtl" lang="ar">
+          <h2 class="cm-title-ar">خدمة مساندة</h2>
+          <h3 class="cm-sub-ar">أعمال الإنشاءات والصيانة</h3>
+          <p class="cm-text-ar">تنفيذ أعمال الإنشاءات والصيانة بما يلبي احتياجات المشاريع وتنوع متطلباتها وفق المواصفات المعتمدة ومعايير الجودة والسلامة.</p>
+        </div>
+
+        <div class="cm-en" dir="ltr" lang="en">
+          <h3 class="cm-title-en">SUPPORT SERVICE</h3>
+          <h4 class="cm-sub-en">Construction &amp; Maintenance</h4>
+          <p class="cm-text-en">Undertaking construction and maintenance works to meet diverse project needs, in accordance with approved specifications, quality standards, and safety requirements.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -513,38 +525,24 @@
   <!-- OUR COMMITMENT -->
   <section class="commitment" id="commitment">
     <div class="wrap">
-      <div class="section-head cm-head reveal">
-        <h2 data-en="Our Commitment">التزامنا</h2>
-      </div>
-
       <div class="cm-card reveal">
-        <span class="cm-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>
-        </span>
+        <span class="cm-shape" aria-hidden="true"></span>
 
-        <ol class="cm-flow">
-          <li class="cm-step"><span class="cm-step-num" aria-hidden="true">01</span><span class="cm-step-text" data-en="Understand requirements">نفهم المتطلبات</span></li>
-          <li class="cm-step"><span class="cm-step-num" aria-hidden="true">02</span><span class="cm-step-text" data-en="Assess feasibility">نقيّم الإمكانات</span></li>
-          <li class="cm-step cm-step-final"><span class="cm-step-num" aria-hidden="true">03</span><span class="cm-step-text" data-en="Then we commit">ثم نلتزم</span></li>
-        </ol>
+        <div class="cm-ar" dir="rtl" lang="ar">
+          <h2 class="cm-title-ar">التزامنا</h2>
+          <p class="cm-text-ar">نحرص على فهم متطلبات المشاريع وتقييم إمكانات التنفيذ قبل الالتزام بها، مع مراعاة متطلبات الجودة والسلامة والمواصفات الفنية ذات العلاقة.</p>
+        </div>
 
-        <div class="cm-body">
-          <p class="cm-statement" data-en="We assess project requirements and execution feasibility before making commitments, with due consideration for applicable quality, safety, and technical requirements.">نحرص على فهم متطلبات المشاريع وتقييم إمكانات التنفيذ قبل الالتزام بها، مع مراعاة متطلبات الجودة والسلامة والمواصفات الفنية ذات العلاقة.</p>
-          <div class="cm-considers">
-            <span class="cm-considers-label" data-en="With due consideration for">مع مراعاة</span>
-            <ul class="cm-chips">
-              <li data-en="Quality">الجودة</li>
-              <li data-en="Safety">السلامة</li>
-              <li data-en="Technical specifications">المواصفات الفنية</li>
-            </ul>
-          </div>
+        <div class="cm-en" dir="ltr" lang="en">
+          <h3 class="cm-title-en">OUR COMMITMENT</h3>
+          <p class="cm-text-en">We assess project requirements and execution feasibility before making commitments, with due consideration for applicable quality, safety, and technical requirements.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- HOW WE WORK -->
-  <section class="process dot-field" id="process">
+  <section class="process" id="process">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow" data-en="How We Work">كيف نعمل؟</div>
@@ -552,199 +550,33 @@
         <p data-en="Every project begins with a clear understanding and ends with a clear delivery.">كل مشروع يبدأ بفهم واضح، وينتهي بتسليم واضح.</p>
       </div>
 
-      <div class="process-stage">
-      <!-- To add a step: copy one whole <button class="process-circle"> block below, then change
-           style="--i:N" (next number), data-num, data-title-*, data-text-*, the icon <svg>, the num <span> and the label.
-           The "/0N" counter, progress rail and notch update by themselves. If the row gets wider than the screen
-           it becomes swipeable (touch) / draggable (mouse) automatically. -->
-      <div class="process-circles">
-        <button type="button" class="process-circle reveal" style="--i:0" data-process-circle
-          data-num="01"
-          data-title-ar="نفهم" data-title-en="Understand"
-          data-text-ar="نراجع نطاق العمل والرسومات والمواصفات والمتطلبات الفنية." data-text-en="We review the scope of work, drawings, specifications, and technical requirements.">
-          <span class="process-circle-ring">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>
-          </span>
-          <span class="process-circle-num">01</span>
-          <span class="process-circle-label" data-en="Understand">نفهم</span>
-        </button>
-
-        <button type="button" class="process-circle reveal" style="--i:1" data-process-circle
-          data-num="02"
-          data-title-ar="نخطط" data-title-en="Plan"
-          data-text-ar="نحدد منهجية التنفيذ والموارد ومتطلبات السلامة والجودة." data-text-en="We define the execution methodology, resources, safety requirements, and quality standards.">
-          <span class="process-circle-ring">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h5"/></svg>
-          </span>
-          <span class="process-circle-num">02</span>
-          <span class="process-circle-label" data-en="Plan">نخطط</span>
-        </button>
-
-        <button type="button" class="process-circle reveal" style="--i:2" data-process-circle
-          data-num="03"
-          data-title-ar="ننفذ" data-title-en="Execute"
-          data-text-ar="نحوّل الخطة إلى عمل منظم وفق المتطلبات المعتمدة." data-text-en="We turn the plan into organized work, in accordance with the approved requirements.">
-          <span class="process-circle-ring">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.96 17.7a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 13a1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 6.96a1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.03 2.2l.06.06A1.7 1.7 0 0 0 8.96 2.6a1.7 1.7 0 0 0 1.04-1.56V1a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.04 2.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V7a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 13z"/></svg>
-          </span>
-          <span class="process-circle-num">03</span>
-          <span class="process-circle-label" data-en="Execute">ننفذ</span>
-        </button>
-
-        <button type="button" class="process-circle reveal" style="--i:3" data-process-circle
-          data-num="04"
-          data-title-ar="نفحص" data-title-en="Inspect"
-          data-text-ar="نتحقق من جودة الأعمال ومطابقتها للمتطلبات والاختبارات ذات العلاقة." data-text-en="We verify the quality of the work, its compliance with requirements, and all relevant testing procedures.">
-          <span class="process-circle-ring">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-          </span>
-          <span class="process-circle-num">04</span>
-          <span class="process-circle-label" data-en="Inspect">نفحص</span>
-        </button>
-
-        <button type="button" class="process-circle reveal" style="--i:4" data-process-circle
-          data-num="05"
-          data-title-ar="نسلّم" data-title-en="Deliver"
-          data-text-ar="نستكمل الأعمال ومتطلبات التسليم وفق نطاق المشروع." data-text-en="We complete the works and all handover requirements in accordance with the project scope.">
-          <span class="process-circle-ring">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>
-          </span>
-          <span class="process-circle-num">05</span>
-          <span class="process-circle-label" data-en="Deliver">نسلّم</span>
-        </button>
-      </div>
-
-      <!-- inline detail for the active step (filled by process-3d.js) -->
-      <div class="process-detail reveal" id="processDetail" role="tabpanel">
-        <span class="process-detail-notch" aria-hidden="true"></span>
-        <div class="process-detail-num" aria-hidden="true"><b id="processDetailNum">01</b><small>/05</small></div>
-        <div class="process-detail-body">
-          <h3 id="processDetailTitle"></h3>
-          <p id="processDetailText"></p>
-        </div>
-        <span class="process-detail-bar" aria-hidden="true"><i></i></span>
-      </div>
-    </div>
-
-      <p class="process-closing reveal" data-en="Every step is carefully considered, because the result begins long before it becomes visible.">كل خطوة محسوبة، لأن النتيجة تبدأ قبل أن تظهر.</p>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="dot-field">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow" data-en="Our Services">خدماتنا</div>
-        <h2 data-en="General contracting. With clear focus.">مقاولات عامة بتركيز واضح.</h2>
-        <p data-en="Mi Arabia operates in general contracting, with a core focus on three areas:">تعمل Mi Arabia في مجال المقاولات العامة، مع تركيز أساسي على ثلاثة مجالات:</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card service-reveal" style="--i:0" data-service-card tabindex="0" role="button" aria-expanded="false">
-          <div class="service-card-inner">
-            <div class="service-card-face service-card-front">
-              <span class="service-tag">01</span>
-              <div class="service-card-body">
-              <div class="service-card-head">
-                <div class="icon">
-                  <svg viewBox="0 0 24 24"><path d="M3 8h6a3 3 0 0 1 3 3v7M3 8V4M21 16h-6a3 3 0 0 0-3 3v0M21 16v4M9 4h6M15 20h6"/></svg>
-                </div>
-              </div>
-              <span class="service-name service-name-lg" data-en="Piping">PIPING — الأنابيب</span>
-              <h3 class="service-subtitle" data-en="Every joint matters.">كل وصلة لها أهمية.</h3>
-              <p data-en="Precision installation and connection, in accordance with drawings and specifications.">تركيب وتوصيل بدقة، وفق الرسومات والمواصفات.</p>
-              <span class="service-expand-hint">
-                <span data-en="Explore the scope">استعرض النطاق</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
-              </div>
-            </div>
-            <div class="service-card-face service-card-back">
-              <span class="service-tag">01</span>
-              <h3 data-en="Every joint matters.">كل وصلة لها أهمية.</h3>
-              <ul>
-                <li data-en="Pipe Installation">تركيب الأنابيب</li>
-                <li data-en="Pipe Fitting">تجهيز الأنابيب</li>
-                <li data-en="Piping Assembly">تجميع الأنابيب</li>
-              </ul>
-              <span class="service-expand-hint service-back-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-                <span data-en="Back">رجوع</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card service-reveal" style="--i:1" data-service-card tabindex="0" role="button" aria-expanded="false">
-          <div class="service-card-inner">
-            <div class="service-card-face service-card-front">
-              <span class="service-tag">02</span>
-              <div class="service-card-body">
-              <div class="service-card-head">
-                <div class="icon">
-                  <svg viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a3 3 0 1 1-4-4L16 5"/><path d="M3 21l3-3M6 3l3 3"/></svg>
-                </div>
-              </div>
-              <span class="service-name service-name-lg" data-en="Welding">WELDING — اللحام</span>
-              <h3 class="service-subtitle" data-en="Precision starts at the joint.">الدقة تبدأ من الوصلة.</h3>
-              <p data-en="Execution adhering to the highest quality and safety standards.">تنفيذ وفق أعلى معايير الجودة والسلامة.</p>
-              <span class="service-expand-hint">
-                <span data-en="Explore the scope">استعرض النطاق</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
-              </div>
-            </div>
-            <div class="service-card-face service-card-back">
-              <span class="service-tag">02</span>
-              <h3 data-en="Precision starts at the joint.">الدقة تبدأ من الوصلة.</h3>
-              <ul>
-                <li data-en="Welding Works">أعمال اللحام</li>
-                <li data-en="Joint Preparation">تجهيز الوصلات</li>
-                <li data-en="Fit-up">التجميع المبدئي</li>
-              </ul>
-              <span class="service-expand-hint service-back-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-                <span data-en="Back">رجوع</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card service-reveal" style="--i:2" data-service-card tabindex="0" role="button" aria-expanded="false">
-          <div class="service-card-inner">
-            <div class="service-card-face service-card-front">
-              <span class="service-tag">03</span>
-              <div class="service-card-body">
-              <div class="service-card-head">
-                <div class="icon">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82A1.65 1.65 0 0 0 3 13.09H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                </div>
-              </div>
-              <span class="service-name service-name-lg" data-en="Fabrication">FABRICATION — التلفيق</span>
-              <h3 class="service-subtitle" data-en="From material to component.">من المادة إلى المكوّن.</h3>
-              <p data-en="Assembly and finishing performed with precision that reflects the team&#39;s craftsmanship.">تجميع وتشطيب بدقة تعكس حرفية الفريق.</p>
-              <span class="service-expand-hint">
-                <span data-en="Explore the scope">استعرض النطاق</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
-              </div>
-            </div>
-            <div class="service-card-face service-card-back">
-              <span class="service-tag">03</span>
-              <h3 data-en="From material to component.">من المادة إلى المكوّن.</h3>
-              <ul>
-                <li data-en="Metal Fabrication">تصنيع معدني</li>
-                <li data-en="Structural Fabrication">تصنيع إنشائي</li>
-                <li data-en="Project Fabrication">تصنيع مشاريع</li>
-              </ul>
-              <span class="service-expand-hint service-back-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-                <span data-en="Back">رجوع</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ol class="process-list">
+        <li class="process-item reveal">
+          <span class="process-item-num">01</span>
+          <h3 data-en="Understand">نفهم</h3>
+          <p data-en="We review the scope of work, drawings, specifications, and technical requirements.">نراجع نطاق العمل والرسومات والمواصفات والمتطلبات الفنية.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-item-num">02</span>
+          <h3 data-en="Plan">نخطط</h3>
+          <p data-en="We define the execution methodology, resources, safety requirements, and quality standards.">نحدد منهجية التنفيذ والموارد ومتطلبات السلامة والجودة.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-item-num">03</span>
+          <h3 data-en="Execute">ننفذ</h3>
+          <p data-en="We turn the plan into organized work, in accordance with the approved requirements.">نحوّل الخطة إلى عمل منظم وفق المتطلبات المعتمدة.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-item-num">04</span>
+          <h3 data-en="Inspect">نفحص</h3>
+          <p data-en="We verify the quality of the work, its compliance with requirements, and all relevant testing procedures.">نتحقق من جودة الأعمال ومطابقتها للمتطلبات والاختبارات ذات العلاقة.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-item-num">05</span>
+          <h3 data-en="Deliver">نسلّم</h3>
+          <p data-en="We complete the works and all handover requirements in accordance with the project scope.">نستكمل الأعمال ومتطلبات التسليم وفق نطاق المشروع.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1107,7 +939,7 @@
       <ul>
         <li><a href="#why" data-en="Who Are We?">من نحن؟</a></li>
         <li><a href="#process" data-en="How We Work">كيف نعمل؟</a></li>
-        <li><a href="#services" data-en="Services">خدماتنا</a></li>
+        <li><a href="#piping-works" data-en="Services">خدماتنا</a></li>
         <li><a href="#gallery" data-en="Our Work">أعمالنا</a></li>
         <li><a href="#contact" data-en="Contact">تواصل معنا</a></li>
       </ul>
@@ -1115,10 +947,10 @@
     <div class="reveal">
       <h5 data-en="Services">خدماتنا</h5>
       <ul>
-        <li><a href="#services" data-en="Piping &amp; Installation">الأنابيب والتركيب</a></li>
-        <li><a href="#services" data-en="Welding &amp; Fabrication">اللحام والتصنيع</a></li>
-        <li><a href="#services" data-en="Maintenance">الصيانة</a></li>
-        <li><a href="#services" data-en="Manpower">القوى العاملة</a></li>
+        <li><a href="#piping-works" data-en="Piping &amp; Installation">الأنابيب والتركيب</a></li>
+        <li><a href="#welding-works" data-en="Welding &amp; Fabrication">اللحام والتصنيع</a></li>
+        <li><a href="#support" data-en="Maintenance">الصيانة</a></li>
+        <li><a href="#support" data-en="Manpower">القوى العاملة</a></li>
       </ul>
     </div>
   </div>
@@ -1382,10 +1214,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-config.js?v=1"></script>
 <script src="assets/js/data-service.js?v=4"></script>
-<script src="assets/js/script.js?v=22"></script>
+<script src="assets/js/script.js?v=23"></script>
 <script src="assets/js/glow-dots-bg.js?v=9"></script>
-<script src="assets/js/sparks-bg.js?v=10"></script>
-<script type="module" src="assets/js/pipe-rack-bg.js?v=10"></script>
+<script src="assets/js/sparks-bg.js?v=11"></script>
+<script type="module" src="assets/js/pipe-rack-bg.js?v=11"></script>
 <script src="assets/js/vendor/lottie-light.min.js"></script>
 <script>
   // Decorative construction-themed Lottie illustration in the footer.
@@ -1558,6 +1390,6 @@
 })();
 </script>
 <script src="assets/js/kicker-3d.js?v=3"></script>
-<script src="assets/js/process-3d.js?v=3"></script>
+<script src="assets/js/kashida.js?v=1"></script>
 </body>
 </html>
