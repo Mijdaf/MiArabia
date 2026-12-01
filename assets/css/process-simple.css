@@ -4,9 +4,14 @@
   display:grid; grid-template-columns:repeat(5,1fr); gap:28px;
 }
 #process .process-item{
-  padding-top:16px; border-top:4px solid var(--border-strong);
+  --pi-bg:rgba(236,238,244,.62);          /* translucent grey panel — raise the last number to make it more solid */
+  padding:16px 16px 18px; border-top:4px solid var(--border-strong);
+  background:var(--pi-bg);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);   /* softens the pipe-rack lines behind the text */
+  border-radius:0 0 12px 12px;
   transition:border-color .25s;
 }
+html[data-theme="dark"] #process .process-item{ --pi-bg:rgba(18,24,48,.55); }
 #process .process-item:hover{border-top-color:var(--accent-pop);}
 #process .process-item-num{
   display:block; font-size:14px; font-weight:500; color:var(--accent-pop); margin-bottom:8px;
