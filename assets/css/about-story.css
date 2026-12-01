@@ -125,3 +125,49 @@ body.identity-focus #why{ opacity:1 !important; pointer-events:auto; }
   .ocv .ocv-head{ text-align:center; }
   .ocv .ocv-head .eyebrow{ margin-inline:auto !important; align-self:center; }
 }
+
+
+/* =====================================================================
+   "About Us" popup photo (opened from the 3D "من نحن" icon).
+   Same brand look as the old "Who Are We?" picture: orange slanted band on
+   top, navy slanted shape at the bottom, helmet-and-plant photo between.
+   ===================================================================== */
+.id-photo{
+  position:relative; isolation:isolate; overflow:hidden;
+  margin:4px 0 20px; border-radius:16px;
+  aspect-ratio:16 / 10; background:#dfe6f3;
+}
+.id-photo img{
+  position:absolute; inset:0; z-index:1; width:100%; height:100%;
+  display:block; object-fit:cover; object-position:58% 50%;
+}
+.id-photo::before, .id-photo::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+}
+.id-photo::before{ background:#fd572b; clip-path:polygon(0 0, 100% 0, 100% 1.6%, 0 5.9%); }
+.id-photo::after{ background:#263685; clip-path:polygon(0 95%, 100% 84.5%, 100% 100%, 0 100%); }
+.id-modal-body .id-photo + h3{ margin-top:0; }
+
+/* ---- popup photo: small gap under the title; side-by-side on desktop ---- */
+.id-modal-box.has-photo .id-modal-body{ margin-top:20px; }
+.id-photo{ margin:0 0 20px; }
+@media (min-width:901px){
+  .id-modal-box.has-photo{ width:min(1120px,100%); }
+  .id-modal-box.has-photo .id-modal-body{
+    display:grid; grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr);
+    column-gap:36px; align-items:start; direction:ltr;   /* photo stays on the left */
+  }
+  html[dir="rtl"] .id-modal-box.has-photo .id-modal-body > :not(.id-photo){ direction:rtl; }
+  html[dir="ltr"] .id-modal-box.has-photo .id-modal-body > :not(.id-photo){ direction:ltr; }
+  .id-modal-box.has-photo .id-modal-body > :not(.id-photo){ grid-column:2; }
+  .id-modal-box.has-photo .id-photo{
+    grid-column:1; grid-row:1 / span 6; align-self:stretch;
+    aspect-ratio:auto; min-height:400px; margin:0;
+  }
+}
+
+/* one continuous background: the pills section ("MI ARABIA") used to be tinted
+   while the "تعرّف علينا" section under it was clear, which left a visible seam.
+   Both now show the same page background. */
+.about,
+html[data-theme="dark"] .about{ background:transparent; }

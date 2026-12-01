@@ -16,7 +16,7 @@
   position:relative; overflow:hidden; isolation:isolate;
   display:flex; align-items:stretch;
   direction:ltr;                 /* physical layout: panel left, photo right (text direction restored on .pw-body) */
-  min-height:clamp(420px,46vw,660px);
+  min-height:clamp(340px,36vw,500px);
   border-radius:var(--pw-r);
   border:1px solid var(--border-strong);
   background:var(--pw-blue-2);
@@ -52,7 +52,7 @@
   position:relative;
   width:40%;
   display:flex; flex-direction:column; justify-content:center;
-  padding:clamp(28px,4vw,64px) 0 clamp(28px,4vw,64px) 7%;
+  padding:clamp(24px,3vw,44px) 0 clamp(24px,3vw,44px) 7%;
   color:#fff;
 }
 html[dir="rtl"] .pw-body{ direction:rtl; }
@@ -61,35 +61,35 @@ html[dir="rtl"] .pw-body{ direction:rtl; }
   display:block; direction:ltr; unicode-bidi:isolate;
   font-weight:700; text-transform:uppercase; letter-spacing:.01em;
   line-height:1.15; color:#fff;
-  font-size:clamp(20px,2.9vw,42px);
+  font-size:clamp(20px,2.2vw,32px);
 }
 html[lang="en"] .pw-title-en{ display:none; }
 .pw-title{
   margin:.12em 0 0; font-weight:700; line-height:1.2; color:#fff;
-  font-size:clamp(22px,3.1vw,46px);
+  font-size:clamp(22px,2.4vw,34px);
 }
 html[lang="en"] .pw-title{
   margin:0; text-transform:uppercase; letter-spacing:.01em;
-  font-size:clamp(20px,2.9vw,42px);
+  font-size:clamp(20px,2.2vw,32px);
 }
 .pw-rule{
-  display:block; width:clamp(90px,17vw,240px); height:4px; border-radius:0;
-  margin-top:clamp(14px,1.8vw,26px);
+  display:block; width:clamp(80px,12vw,170px); height:4px; border-radius:0;
+  margin-top:clamp(12px,1.4vw,20px);
   background:var(--accent-pop);
 }
 .pw-text{
-  margin:clamp(14px,1.8vw,26px) 0 0; padding:0; border:0;
+  margin:clamp(12px,1.4vw,20px) 0 0; padding:0; border:0;
   font-weight:500; color:rgba(255,255,255,.9);
-  font-size:clamp(15px,1.45vw,21px); line-height:1.9;
+  font-size:clamp(15px,1.15vw,16.5px); line-height:1.85;
 }
-html[lang="en"] .pw-text{ line-height:1.7; font-size:clamp(15px,1.35vw,20px); }
+html[lang="en"] .pw-text{ line-height:1.7; font-size:clamp(15px,1.1vw,16.5px); }
 
 /* English translation of the description — sits UNDER the Arabic paragraph */
 .pw-text-en{
   display:block; direction:ltr; unicode-bidi:isolate;
   margin:clamp(10px,1.2vw,16px) 0 0; padding:0; border:0;
   font-weight:500; color:rgba(255,255,255,.72);
-  font-size:clamp(14px,1.28vw,18.5px); line-height:1.7;
+  font-size:clamp(14px,1.05vw,15px); line-height:1.7;
 }
 html[lang="en"] .pw-text-en{ display:none; }
 
@@ -108,7 +108,7 @@ html[lang="en"] .pw-text-en{ display:none; }
   .pw--weld .pw-photo{ left:0; right:auto; object-position:55% 50%; }
   .pw--weld .pw-banner::before{ clip-path:polygon(100% 0, 47.2% 0, 60.9% 100%, 100% 100%); }
   .pw--weld .pw-banner{ justify-content:flex-end; }
-  .pw--weld .pw-body{ padding:clamp(28px,4vw,64px) 7% clamp(28px,4vw,64px) 0; text-align:right; }
+  .pw--weld .pw-body{ padding:clamp(24px,3vw,44px) 7% clamp(24px,3vw,44px) 0; text-align:right; }
   .pw--weld .pw-rule{ margin-left:auto; margin-right:0; }
 }
 

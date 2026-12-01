@@ -124,7 +124,7 @@ html[dir="rtl"] .pw-banner.in .ocv-tab::after{ animation-name:ocv-shine-rtl; }
   100%{ transform:translateX(-420%) skewX(20deg); }
 }
 .ocv-card .ocv-tab svg{ position:relative; z-index:1; }
-.ocv-card.in .ocv-tab svg{ animation:ocv-float 4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -.9s); }
+.ocv-card.in .ocv-tab svg{ animation:ocv-float-c 4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -.9s); }
 .ocv-card:hover .ocv-tab svg{ animation:ocv-wiggle .7s ease; }
 @keyframes ocv-wiggle{
   0%,100%{ transform:rotate(0) scale(1); }
@@ -172,3 +172,32 @@ html[data-theme="dark"] .ocv-card .ocv-title, html[data-theme="dark"] .ocv-card 
 .ocv-en{ margin-top:clamp(6px,.9vw,12px); display:flex; flex-direction:column; gap:clamp(4px,.5vw,8px); text-align:left; }
 /* English mode: the main block already switches to English, hide the duplicate */
 html[lang="en"] .ocv-en{ display:none; }
+
+/* Mutual Trust card: custom handshake + shield picture (white on the navy tab),
+   behaves like the line icons on the other cards (floats, wiggles on hover) */
+.ocv-card .ocv-tab img.ocv-tab-img{
+  position:relative; z-index:1; display:block;
+  width:clamp(44px,5.4vw,78px); height:auto; max-width:none;
+}
+.ocv-card.in .ocv-tab img.ocv-tab-img{ animation:ocv-float-c 4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -.9s); }
+.ocv-card:hover .ocv-tab img.ocv-tab-img{ animation:ocv-wiggle .7s ease; }
+@media (prefers-reduced-motion:reduce){ .ocv-card.in .ocv-tab img.ocv-tab-img{ animation:none; } }
+
+/* heart + handshake picture (Mutual Trust) is nearly square: size it by height so it fits the tab */
+.ocv-card .ocv-tab img.ocv-tab-img--heart{ width:auto; height:clamp(36px,4.4vw,62px); }
+
+/* ---------- center the icons inside the slanted navy tab ----------
+   The tab is clipped (right edge slants in), so the visible shape's middle is
+   ~5% of the tab width closer to the card edge than the box's middle.
+   Padding on the slanted side (inline-start) pulls the icon into the visible middle. */
+.ocv-card .ocv-tab{
+  --ocv-tab-w:clamp(84px,10.4vw,150px);
+  box-sizing:border-box;
+  width:var(--ocv-tab-w);
+  padding-inline-start:calc(var(--ocv-tab-w) * .106);
+}
+/* float up/down symmetrically around the center (old one only went up) */
+@keyframes ocv-float-c{
+  0%,100%{ transform:translateY(2.5px); }
+  50%{ transform:translateY(-2.5px); }
+}

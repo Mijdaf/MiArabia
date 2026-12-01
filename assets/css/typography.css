@@ -1,0 +1,63 @@
+/* =====================================================================
+   TYPOGRAPHY SCALE — one place that controls the text sizes of the site.
+   Loaded LAST, so it wins over the older per-section font-size rules.
+
+   Change a size here and it changes everywhere that role is used:
+     --fs-title       section headline (h2)          e.g. "العمل الجيد لا يحدث بالصدفة."
+     --fs-sub         subtitle under a headline      e.g. "كل مشروع يبدأ بفهم واضح..."
+     --fs-card-title  title inside a card / banner   e.g. "النزاهة", "أعمال الأنابيب", "التزامنا"
+     --fs-card-text   paragraph inside a card/banner
+
+   (Hero, eyebrows, buttons, nav and footer keep their own sizes.)
+   ===================================================================== */
+:root{
+  --fs-title:      clamp(26px, 2.9vw, 36px);
+  --fs-sub:        clamp(16.5px, 1.4vw, 19px);
+  --fs-card-title: clamp(20px, 1.9vw, 26px);
+  --fs-card-text:  clamp(15px, 1.15vw, 17px);
+}
+
+/* ---------- section titles ---------- */
+.about h2, .about-copy h2,
+.section-head h2,
+.focus-copy h2,
+.id-head h2,
+.contact-info h2{
+  font-size:var(--fs-title) !important;
+  line-height:1.25;
+}
+
+/* ---------- subtitles ---------- */
+.section-head p,
+.focus-copy p,
+.contact-info p,
+.about-copy p,
+.value-lead,
+.cm-sub-ar, .cm-sub-en{
+  font-size:var(--fs-sub) !important;
+}
+
+/* ---------- card / banner titles ---------- */
+.ocv-card .ocv-title, .ocv-card .ocv-title-en,
+.ocv-safety-title,
+.pw-title, .pw-title-en,
+html[lang="en"] .pw-title,
+.cm-title-ar, .cm-title-en,
+#process .process-item h3,
+.value-head h3,
+.id-label{
+  font-size:var(--fs-card-title) !important;
+}
+
+/* ---------- card / banner paragraphs ---------- */
+.ocv-card .ocv-text, .ocv-card .ocv-text-en,
+.ocv-safety-text, .ocv-safety-text-en,
+.cm-text-ar, .cm-text-en,
+.pw-text, .pw-text-en,
+html[lang="en"] .pw-text,
+#process .process-item p,
+.value-body > p,
+.value-checklist li,
+.value-note{
+  font-size:var(--fs-card-text) !important;
+}

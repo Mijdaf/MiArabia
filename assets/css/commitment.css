@@ -3,10 +3,10 @@
    Arabic block (right-aligned) + English block (left-aligned) together.
    ===================================================================== */
 .commitment{
-  background:var(--surface-2);
-  padding-block:56px;
+  background:transparent;      /* no grey band behind the card */
+  padding-block:0 56px;        /* sits right under "How we work" (which already has bottom padding) */
 }
-html[data-theme="dark"] .commitment{ background:color-mix(in srgb, var(--surface-2) 70%, transparent); }
+html[data-theme="dark"] .commitment{ background:transparent; }
 
 .cm-card{
   --cm-navy:#151d80;
@@ -115,18 +115,18 @@ html[data-theme="dark"] .cm-sub-en{ color:#e6e9f5; }
 }
 .ocv-safety-icon{ width:clamp(54px,6.4vw,92px); height:clamp(54px,6.4vw,92px); }
 .ocv-safety-label{
-  font-size:clamp(22px,2.9vw,42px); font-weight:800; line-height:1.1;
+  font-size:clamp(16px,1.9vw,27px); font-weight:800; line-height:1.3;
   letter-spacing:.01em; color:#fff; white-space:nowrap;
 }
 .ocv-safety-body{ flex:1 1 auto; max-width:720px; text-align:right; }
-.ocv-safety-title{ font-size:clamp(22px,2.6vw,38px); font-weight:800; }
+.ocv-safety-title{ font-size:clamp(16px,1.9vw,27px); font-weight:800; line-height:1.3; margin:0 0 6px; }
 .ocv-safety-text{
-  max-width:none; font-size:clamp(15px,1.7vw,23px); font-weight:700;
-  line-height:1.9; color:#fff;
+  max-width:none; margin:0; font-size:clamp(12.5px,1.36vw,19px); font-weight:500;
+  line-height:1.7; color:#fff;
 }
 .ocv-safety-text-en{
   margin:clamp(10px,1.2vw,16px) 0 0; text-align:left;
-  font-size:clamp(13px,1.35vw,18.5px); font-weight:600; line-height:1.7;
+  font-size:clamp(12.5px,1.36vw,19px); font-weight:500; line-height:1.7;
   color:rgba(255,255,255,.92);
 }
 .ocv-safety.in .ocv-safety-text-en{ animation:ocv-rise .7s ease .65s backwards; }
@@ -136,7 +136,6 @@ html[data-theme="dark"] .cm-sub-en{ color:#e6e9f5; }
   .ocv-safety{ flex-direction:column; align-items:stretch; gap:18px; padding:24px 22px; }
   .ocv-safety-side{ flex-direction:row; justify-content:center; gap:14px; }
   .ocv-safety-icon{ width:54px; height:54px; }
-  .ocv-safety-label{ font-size:26px; }
   .ocv-safety-body{ max-width:none; }
 }
 @media (prefers-reduced-motion:reduce){

@@ -1966,6 +1966,8 @@
   const logoLink = document.getElementById('logoShake');
   const logoImg  = document.getElementById('logoImg');
   if(!logoLink || !logoImg) return;
+  // light + dark logo images both get the shake (only the visible one shows)
+  const logoImgs = Array.from(logoLink.querySelectorAll('.logo-img'));
 
   const EMOJIS = ['🛠️','🔧','⚙️','🏗️','👷','🔩','✨','🎉'];
   let shaking = false;
@@ -2004,13 +2006,13 @@
     shaking = true;
 
     logoLink.classList.add('hint-dismissed');
-    logoImg.classList.remove('is-shaking');
+    logoImgs.forEach(i => i.classList.remove('is-shaking'));
     void logoImg.offsetWidth; // restart animation if clicked again quickly
-    logoImg.classList.add('is-shaking');
+    logoImgs.forEach(i => i.classList.add('is-shaking'));
     spawnEmojis();
 
     window.setTimeout(() => {
-      logoImg.classList.remove('is-shaking');
+      logoImgs.forEach(i => i.classList.remove('is-shaking'));
       shaking = false;
     }, 620);
   });
